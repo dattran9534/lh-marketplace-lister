@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.31.2
+
+- **No more repeat group posts.** The automatic group queue now sends a car only to the groups it isn't in yet, skips cars already in all your groups or no longer active, and drops anything that's been waiting more than a day.
+- **A clear warning when syncing stops.** If background syncs fail 3 times in a row (signed out of Facebook, PC asleep), the dashboard says so once with "Open Facebook", and the log gets one line instead of one every 10 minutes.
+
 ## What's new in 1.31.1
 
 - **Shorter log.** Each sync is one line, and routine syncs that found nothing new fold into a single line ("8:01 AM to 12:31 PM  Sync: 16 active, 0 pending, 20 sold (19 syncs, no change)"), so the log shows what you did and what went wrong.
