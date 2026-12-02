@@ -1,6 +1,6 @@
 {
-  "version": "1.32.0",
+  "version": "1.32.1",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/ad9cba98500a4bf87d3516db86795d9f6f834e2d/",
-  "notes": "Loading bars for imports, AI, photos and Facebook jobs"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/bf9a5f8741d9ee29c90ffb8756b186e1aebb5aae/",
+  "notes": "Posting window stays hidden and closes when done; loading bar while posting"
 }
