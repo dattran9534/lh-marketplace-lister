@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.31.3
+
+- **Livelier AI descriptions.** The AI now leads with a hook (the best thing about this car), says what one or two features are like to live with (heated seats on a cold morning, CarPlay for maps and music), notes who the car suits, and mixes short and long sentences. More tired phrases are banned ("this vehicle", "features include", "loaded with"), and it still never invents facts.
+
 ## What's new in 1.31.2
 
 - **No more repeat group posts.** The automatic group queue now sends a car only to the groups it isn't in yet, skips cars already in all your groups or no longer active, and drops anything that's been waiting more than a day.
