@@ -2,6 +2,12 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.32.1
+
+- **Posting stays out of your way.** The Facebook window used for posting stays minimized and doesn't take focus from what you're doing, and when the post is done its tab closes and the window closes (or goes back down if another job is still running).
+- **Loading bar while a car posts**, until it's published (green) or needs you (red message).
+- The log now says when and why Facebook was brought to the front.
+
 ## What's new in 1.32.0
 
 - **Loading bars.** Importing, adding and sorting photos, rewriting with AI, uploading photos, and every Facebook job (sync, mark sold, delete, groups, price) show a progress bar under the status line with the time so far. It follows real progress where the app knows it ("Vehicle 2 of 4", each import step), turns green when done, and disappears on an error.
