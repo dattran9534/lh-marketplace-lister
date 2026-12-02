@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.32.0
+
+- **Loading bars.** Importing, adding and sorting photos, rewriting with AI, uploading photos, and every Facebook job (sync, mark sold, delete, groups, price) show a progress bar under the status line with the time so far. It follows real progress where the app knows it ("Vehicle 2 of 4", each import step), turns green when done, and disappears on an error.
+
 ## What's new in 1.31.4
 
 - **Honest, believable descriptions.** The AI is told car buyers distrust hype: no "barely broken in", "like new", "mint" or "flawless", and no claims about condition or care unless your notes say so. Low miles are described with real numbers ("under half the usual miles for a 2021") instead of "super low".
