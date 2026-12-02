@@ -1,6 +1,6 @@
 {
-  "version": "1.32.1",
+  "version": "1.32.2",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/bf9a5f8741d9ee29c90ffb8756b186e1aebb5aae/",
-  "notes": "Posting window stays hidden and closes when done; loading bar while posting"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/9b4647a84c9f9c24c1413c6e3f0edc6afefc8e2e/",
+  "notes": "Posting no longer stalls in the background window"
 }
