@@ -1,6 +1,6 @@
 {
-  "version": "1.31.4",
+  "version": "1.32.0",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/e03f0f48a4b4880b6ca3954ef6f1f0753c87b565/",
-  "notes": "Realistic descriptions, no hype claims"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/ad9cba98500a4bf87d3516db86795d9f6f834e2d/",
+  "notes": "Loading bars for imports, AI, photos and Facebook jobs"
 }
