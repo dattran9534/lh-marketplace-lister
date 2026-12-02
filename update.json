@@ -1,6 +1,6 @@
 {
-  "version": "1.31.2",
+  "version": "1.31.3",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/b7e3944457ddb269a12cb1d4f1aac11c413d2428/",
-  "notes": "No repeat group posts; warning when syncing stops"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/9e2555f9340988b62c0a4aeb25c335e97c5e601a/",
+  "notes": "Livelier AI descriptions"
 }
