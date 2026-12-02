@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.31.4
+
+- **Honest, believable descriptions.** The AI is told car buyers distrust hype: no "barely broken in", "like new", "mint" or "flawless", and no claims about condition or care unless your notes say so. Low miles are described with real numbers ("under half the usual miles for a 2021") instead of "super low".
+
 ## What's new in 1.31.3
 
 - **Livelier AI descriptions.** The AI now leads with a hook (the best thing about this car), says what one or two features are like to live with (heated seats on a cold morning, CarPlay for maps and music), notes who the car suits, and mixes short and long sentences. More tired phrases are banned ("this vehicle", "features include", "loaded with"), and it still never invents facts.

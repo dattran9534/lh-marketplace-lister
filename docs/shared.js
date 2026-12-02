@@ -305,7 +305,7 @@
   }
   function milesNote(fb) {
     const m = milesInfo(fb);
-    return m && m.level ? `${m.level === 'super' ? 'super low' : 'low'} for the year, about ${m.perYear.toLocaleString('en-US')} miles a year` : '';
+    return m && m.level ? `${m.level === 'super' ? 'well below average' : 'low'} for the year, about ${m.perYear.toLocaleString('en-US')} miles a year` : '';
   }
 
   // What makes THIS car different, most unusual first. The writer builds the post around these.
@@ -318,7 +318,7 @@
     const model = (fb.model || '').split(' ')[0];
     const miles = fb.mileage ? Number(fb.mileage).toLocaleString('en-US') : '';
     const m = milesInfo(fb);
-    if (m && m.level === 'super') out.push(`Only ${miles} miles on a ${year} ${model}. That's about ${m.perYear.toLocaleString('en-US')} miles a year when most cars do 12,000, super low for its age`);
+    if (m && m.level === 'super') out.push(`Only ${miles} miles on a ${year} ${model}. That's about ${m.perYear.toLocaleString('en-US')} miles a year when most cars do about 12,000`);
     else if (m && m.level === 'low') out.push(`${miles} miles, low for a ${year} (about ${m.perYear.toLocaleString('en-US')} a year)`);
     else if (fb.mileage && age <= 2 && fb.mileage < 25000) out.push(`Barely broken in at ${miles} miles`);
     const cert = certifiedSentence(certifiedInfo(raw, carfax));
@@ -424,7 +424,7 @@
 
     // 1. Lead: the biggest standout, with real numbers.
     const withBits = [];
-    if (m && m.level === 'super') withBits.push(`only ${miles} miles (super low for a ${year})`);
+    if (m && m.level === 'super') withBits.push(`only ${miles} miles (under half the usual miles for a ${year})`);
     else if (m && m.level === 'low') withBits.push(`low miles (${miles})`);
     else if (fb.mileage && age <= 2 && fb.mileage < 25000) withBits.push(`only ${miles} miles`);
     if (serviced) withBits.push(here ? 'an excellent service history right here at Lynnwood Honda' : 'an excellent service history');
