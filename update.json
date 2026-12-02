@@ -1,6 +1,6 @@
 {
-  "version": "1.31.3",
+  "version": "1.31.4",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/9e2555f9340988b62c0a4aeb25c335e97c5e601a/",
-  "notes": "Livelier AI descriptions"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/e03f0f48a4b4880b6ca3954ef6f1f0753c87b565/",
+  "notes": "Realistic descriptions, no hype claims"
 }
