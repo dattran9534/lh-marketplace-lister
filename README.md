@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.32.2
+
+- **Posts finish in the background.** The browser slows page timers in a background window to about one a minute, which stalled the group-ticking step until you opened the window. While Facebook is in the background, the app's pauses are now timed by the extension itself, which isn't slowed. The log shows how long the group step took.
+
 ## What's new in 1.32.1
 
 - **Posting stays out of your way.** The Facebook window used for posting stays minimized and doesn't take focus from what you're doing, and when the post is done its tab closes and the window closes (or goes back down if another job is still running).
