@@ -1,6 +1,6 @@
 {
-  "version": "1.32.2",
+  "version": "1.32.3",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/9b4647a84c9f9c24c1413c6e3f0edc6afefc8e2e/",
-  "notes": "Posting no longer stalls in the background window"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/429ecd8d805611b94ef1b62c459db03204989507/",
+  "notes": "Posts recover after a Facebook login; Post again retries right away"
 }
