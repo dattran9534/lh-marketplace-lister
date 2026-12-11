@@ -2,6 +2,12 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.32.3
+
+- **Posting after a Facebook login works.** If the posting tab lands anywhere but the vehicle form after you log in (Facebook's home page, or a "not found" page), the app sends it back to the form, up to twice, then tells you to click Post again.
+- **Clicking Post again retries right away.** A car whose last try never published is no longer stuck at the back of the posting line: the old try is closed and the post starts now.
+- The log now shows when each post starts.
+
 ## What's new in 1.32.2
 
 - **Posts finish in the background.** The browser slows page timers in a background window to about one a minute, which stalled the group-ticking step until you opened the window. While Facebook is in the background, the app's pauses are now timed by the extension itself, which isn't slowed. The log shows how long the group step took.
