@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.33.0
+
+- **Logs back in by itself when it can.** If Facebook signs you out, any page the app opens presses Facebook's own one-tap "Continue as Dat" (the account saved in Edge) and carries on. The app still never reads, stores or types your password.
+- **Tells you right away when it can't.** If Facebook wants your password, you get a Windows notification ("Facebook signed you out") and the dashboard warning at once, instead of syncs quietly failing for days. Click the notification, log in, and everything resumes by itself.
+
 ## What's new in 1.32.3
 
 - **Posting after a Facebook login works.** If the posting tab lands anywhere but the vehicle form after you log in (Facebook's home page, or a "not found" page), the app sends it back to the form, up to twice, then tells you to click Post again.
