@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.33.2
+
+- **Signing back in takes three clicks.** Edge only lets a person pick a saved password from its list, so when Facebook asks for your password, clicking the "Facebook signed you out" notification now opens the exact Facebook tab that's waiting, with the password box selected. Click the box, pick your saved password, press Log in, and the job carries on in that tab.
+
 ## What's new in 1.33.1
 
 - **Uses Edge's saved Facebook password.** If one-tap "Continue as" isn't offered, and Edge fills in your saved email and password on the login page, the app presses Log in. It only checks that Edge marked the boxes as filled; it never reads, stores or types the password. If Edge doesn't fill them (or Facebook asks for a code), you get the notification as before.
