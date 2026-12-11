@@ -1,6 +1,6 @@
 {
-  "version": "1.32.3",
+  "version": "1.33.0",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/429ecd8d805611b94ef1b62c459db03204989507/",
-  "notes": "Posts recover after a Facebook login; Post again retries right away"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/1ab1b68611599c28a3c4eaebcc010a276371054b/",
+  "notes": "Logs back in with one tap when it can; alerts you right away when it can't"
 }
