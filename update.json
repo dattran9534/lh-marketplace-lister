@@ -1,6 +1,6 @@
 {
-  "version": "1.33.0",
+  "version": "1.33.1",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/1ab1b68611599c28a3c4eaebcc010a276371054b/",
-  "notes": "Logs back in with one tap when it can; alerts you right away when it can't"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/5c173f0468d22de5e4ff48eeedc960cbbe6c7b1e/",
+  "notes": "Logs back in with Edge's saved password when Edge fills it in"
 }
