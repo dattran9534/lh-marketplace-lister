@@ -1,6 +1,6 @@
 {
-  "version": "1.33.1",
+  "version": "1.33.2",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/5c173f0468d22de5e4ff48eeedc960cbbe6c7b1e/",
-  "notes": "Logs back in with Edge's saved password when Edge fills it in"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/6b2acdb96fdafc374e8f5ef2e8f249628cd3262e/",
+  "notes": "Sign-in notification opens the waiting Facebook tab, ready for your saved password"
 }
