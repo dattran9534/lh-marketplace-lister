@@ -1,6 +1,6 @@
 {
-  "version": "1.34.2",
+  "version": "1.34.3",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/1956608cead348507a705593e09e2be0d6f27a41/",
-  "notes": "Fixes phone imports vanishing from the car list"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/9fb425517b428781d3c3994a2da8330ad7b73ff7/",
+  "notes": "Busy-hours posting removed; posts go out right away"
 }
