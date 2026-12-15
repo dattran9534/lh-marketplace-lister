@@ -35,13 +35,14 @@
   // touch screen in full-screen mode) and keep that corner clear.
   // Opens the post straight in the Facebook app. A web link opens iOS's in-app browser first,
   // which jumps to the Facebook app and leaves a blank white page behind.
-  function openFacebook(url) {
+  function openFacebook(id) {
+    const url = `https://www.facebook.com/marketplace/item/${id}/`;
     const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
     if (!iOS) { window.open(url, '_blank'); return; }
     let left = false;
     const away = () => { if (document.hidden) left = true; };
     document.addEventListener('visibilitychange', away);
-    location.href = 'fb://facewebmodal/f?href=' + encodeURIComponent(url);
+    location.href = `fb://marketplace_product_details?id=${id}`; // tested on Dat's iPhone Duo
     setTimeout(() => {
       document.removeEventListener('visibilitychange', away);
       // Never fall back to the web page on iPhone: that opens iOS's white in-app browser, which
@@ -590,7 +591,7 @@
       if (f.status === 'Active') add('Mark pending', 'secondary', () => request('action', { ...base, action: 'pending' }, 'Mark pending requested'));
       if (f.status === 'Active') add(f.groups && f.groups.length ? `List in groups (in ${f.groups.length})` : 'List in groups', 'secondary', () => openGroups({ title: f.title, price: f.price, already: f.groups || [] }));
       if (f.status === 'Sold') add('Mark available', 'secondary', () => request('action', { ...base, action: 'available' }, 'Mark available requested'));
-      if (f.id) add('Open on Facebook', 'link', () => openFacebook(`https://www.facebook.com/marketplace/item/${f.id}/`));
+      if (f.id) add('Open on Facebook', 'link', () => openFacebook(f.id));
       add('Delete', 'danger', () => { if (confirm(`Delete "${f.title}" from Facebook? This can't be undone.`)) request('action', { ...base, action: 'delete' }, 'Delete requested'); });
     }
     $$('button', acts).forEach((b) => (b.disabled = busy && !/Open on Facebook/.test(b.textContent)));
