@@ -33,9 +33,8 @@
   // iPhone Duo (and similar): the clock and Wi-Fi sit in a bubble over the top-right corner
   // instead of a status bar the page is told about. Detect it (no top safe area on a phone-size
   // touch screen in full-screen mode) and keep that corner clear.
-  // Opens the post straight in the Facebook app. A plain web link opened a blank in-app browser
-  // first (it then jumped to the Facebook app and the blank page stayed behind). If the Facebook
-  // app isn't installed, falls back to the web page.
+  // Opens the post straight in the Facebook app. A web link opens iOS's in-app browser first,
+  // which jumps to the Facebook app and leaves a blank white page behind.
   function openFacebook(url) {
     const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
     if (!iOS) { window.open(url, '_blank'); return; }
@@ -45,8 +44,13 @@
     location.href = 'fb://facewebmodal/f?href=' + encodeURIComponent(url);
     setTimeout(() => {
       document.removeEventListener('visibilitychange', away);
-      if (!left && !document.hidden) window.open(url, '_blank');
-    }, 1500);
+      // Never fall back to the web page on iPhone: that opens iOS's white in-app browser, which
+      // jumps to the Facebook app and stays behind (and its X sits under the status bubble when folded).
+      if (!left && !document.hidden) {
+        navigator.clipboard && navigator.clipboard.writeText(url).catch(() => {});
+        toast("Couldn't open the Facebook app. The link is copied: paste it in Safari.");
+      }
+    }, 2500);
   }
 
   function cornerStatus() {
