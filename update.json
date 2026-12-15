@@ -1,6 +1,6 @@
 {
-  "version": "1.33.2",
+  "version": "1.34.0",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/6b2acdb96fdafc374e8f5ef2e8f249628cd3262e/",
-  "notes": "Sign-in notification opens the waiting Facebook tab, ready for your saved password"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/21f3fee59dece54e0181c4abc4a054f6f6529134/",
+  "notes": "Fresh imports get the finished AI description; phone app fits the iPhone Duo"
 }
