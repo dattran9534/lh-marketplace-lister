@@ -1,6 +1,6 @@
 {
-  "version": "1.35.5",
+  "version": "1.35.6",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/3f9beeff5bd691c129863bb97b4557929825cf63/",
-  "notes": "Group picker greys out groups a post is already in"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/a0652ad657fbb15def1fb665d5d3aa0e34f821a2/",
+  "notes": "Sync button shows Syncing… instead of going grey"
 }
