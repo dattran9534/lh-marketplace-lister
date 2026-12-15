@@ -205,3 +205,33 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-w
 .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
 .mgrid .field { margin: 4px 0 8px; }
 #addManualToggle { margin: -4px 0 8px; padding: 0; text-align: left; }
+
+/* ---------- iPhone Duo and other big screens ----------
+   Folded (outer screen, ~466pt wide): the phone layout above, two cars per row.
+   Unfolded (inner screen, 600pt+): the car list stays on the left and the car you tap opens
+   on the right, so you can flip between cars; other pop-ups become centered windows. */
+.card.sel { outline: 3px solid var(--fb); outline-offset: -3px; }
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .bar h1 { font-size: 30px; }
+  /* Add a car, groups, menu, and the car itself: centered windows instead of stretched sheets. */
+  .sheet { align-items: center; justify-content: center; padding: 24px; }
+  .sheet-card { max-width: 560px; max-height: 88vh; border-radius: 18px; padding-bottom: 20px; }
+  .sheet .grab { display: none; }
+  .toast { left: 50%; right: auto; width: min(520px, calc(100% - 32px)); transform: translateX(-50%); }
+}
+/* Unfolded and turned sideways: list on the left, the car you tap on the right. */
+@media (min-width: 760px) {
+  :root { --panel: min(48%, 520px); }
+  #sheet { left: auto; width: var(--panel); background: transparent; align-items: stretch; justify-content: stretch; padding: 0; }
+  #sheet .sheet-card { max-width: none; max-height: none; height: 100%; border-radius: 0; border-left: 1px solid var(--line);
+    padding: calc(12px + var(--safe-top)) 20px calc(20px + var(--safe-bottom)); animation: side .2s ease-out;
+    box-shadow: -8px 0 24px rgba(0,0,0,.08); }
+  #sheet .close { top: calc(8px + var(--safe-top)); }
+  body.detail-open #main { margin-right: var(--panel); }
+  body.detail-open.noscroll { overflow: auto; }
+  body.detail-open .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  #sheet .photos { margin: 8px -20px; padding: 0 20px; }
+  #sheet .photos .ph-frame { width: 88%; }
+}
+@keyframes side { from { transform: translateX(40px); opacity: .5; } }

@@ -306,6 +306,7 @@
         el.className = 'card';
         el.innerHTML = '<div class="img"><img alt="" loading="lazy"><span class="badge"></span><span class="busy" hidden></span></div><div class="info"><b class="t"></b><span class="p"></span><span class="m muted"></span></div>';
         el.onclick = () => openSheet(el.__it);
+        if (S.open && el.__it && el.__it.key === S.open.key) el.classList.add('sel');
         c = { el, sig: '', imgKey: null };
         cards.set(it.key, c);
       }
@@ -442,7 +443,8 @@
     closePhotoEditor();
     S.open = it;
     $('#sheet').hidden = false;
-    document.body.classList.add('noscroll');
+    document.body.classList.add('noscroll', 'detail-open');
+    markOpenCard();
     $('#dPriceEdit').hidden = true;
     msg('#photoMsg', '');
     renderSheet();
@@ -450,7 +452,12 @@
   function closeSheet() {
     S.open = null;
     $('#sheet').hidden = true;
-    document.body.classList.remove('noscroll');
+    document.body.classList.remove('noscroll', 'detail-open');
+    markOpenCard();
+  }
+  // Unfolded (wide screen): the open car stays highlighted in the list beside it.
+  function markOpenCard() {
+    document.querySelectorAll('#grid .card').forEach((c) => c.classList.toggle('sel', !!(S.open && c.__it && c.__it.key === S.open.key)));
   }
 
   function renderSheet() {

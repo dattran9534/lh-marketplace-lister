@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.34.0
+
+- **Fresh imports get the finished AI description.** The description used to be written while the AI was also sorting photos, which used up the free Gemini per-minute allowance and quietly fell back to the basic version. Now it's written after the photos, retried once if the AI is busy, and any car still on the basic version is finished automatically within a few minutes, and before it's posted.
+- **Phone app fits the iPhone Duo.** Folded, it's the usual phone layout. Unfolded, cars show three across and car details open as a centered window. Unfolded and sideways, the list stays on the left and the car you tap opens on the right, so you can flip between cars.
+
 ## What's new in 1.33.2
 
 - **Signing back in takes three clicks.** Edge only lets a person pick a saved password from its list, so when Facebook asks for your password, clicking the "Facebook signed you out" notification now opens the exact Facebook tab that's waiting, with the password box selected. Click the box, pick your saved password, press Log in, and the job carries on in that tab.
