@@ -1,6 +1,6 @@
 {
-  "version": "1.35.0",
+  "version": "1.35.1",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/13fc43dfdd26cd651aea1d66eecc1889d20fabd5/",
-  "notes": "Simpler, smoother look on the PC and phone"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/6f45c902ab0aaa734e136dfd1bc9bbbad4687b1c/",
+  "notes": "Fixes for importing and posting several cars at once"
 }
