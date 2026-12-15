@@ -33,6 +33,22 @@
   // iPhone Duo (and similar): the clock and Wi-Fi sit in a bubble over the top-right corner
   // instead of a status bar the page is told about. Detect it (no top safe area on a phone-size
   // touch screen in full-screen mode) and keep that corner clear.
+  // Opens the post straight in the Facebook app. A plain web link opened a blank in-app browser
+  // first (it then jumped to the Facebook app and the blank page stayed behind). If the Facebook
+  // app isn't installed, falls back to the web page.
+  function openFacebook(url) {
+    const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
+    if (!iOS) { window.open(url, '_blank'); return; }
+    let left = false;
+    const away = () => { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', away);
+    location.href = 'fb://facewebmodal/f?href=' + encodeURIComponent(url);
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', away);
+      if (!left && !document.hidden) window.open(url, '_blank');
+    }, 1500);
+  }
+
   function cornerStatus() {
     const probe = document.createElement('div');
     probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';
@@ -570,7 +586,7 @@
       if (f.status === 'Active') add('Mark pending', 'secondary', () => request('action', { ...base, action: 'pending' }, 'Mark pending requested'));
       if (f.status === 'Active') add(f.groups && f.groups.length ? `List in groups (in ${f.groups.length})` : 'List in groups', 'secondary', () => openGroups({ title: f.title, price: f.price, already: f.groups || [] }));
       if (f.status === 'Sold') add('Mark available', 'secondary', () => request('action', { ...base, action: 'available' }, 'Mark available requested'));
-      if (f.id) add('Open on Facebook', 'link', () => window.open(`https://www.facebook.com/marketplace/item/${f.id}/`, '_blank'));
+      if (f.id) add('Open on Facebook', 'link', () => openFacebook(`https://www.facebook.com/marketplace/item/${f.id}/`));
       add('Delete', 'danger', () => { if (confirm(`Delete "${f.title}" from Facebook? This can't be undone.`)) request('action', { ...base, action: 'delete' }, 'Delete requested'); });
     }
     $$('button', acts).forEach((b) => (b.disabled = busy && !/Open on Facebook/.test(b.textContent)));

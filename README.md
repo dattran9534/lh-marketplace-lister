@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.34.3
+
+- **Removed: holding posts for busy Marketplace hours.** Posting now goes out right away (still one at a time at the safe pace), with no "post at the busy time?" question. Auto renew runs once a day between 9am and 7pm. Cars that were waiting for busy hours go out on the normal schedule after the update.
+- **Phone: "Open on Facebook" opens the Facebook app directly**, without leaving a blank white page behind in the app.
+
 ## What's new in 1.34.2
 
 - **Fixed: cars imported from the phone could vanish.** The phone's import ran in a hidden app page on the PC; the app page you had open kept its older car list and saved it back over the new one, and the cloud then deleted the car from your phone too. Every app page now takes in changes made by the others (and by the background), and the cloud only deletes a car you deleted on purpose. A car that goes missing from the list by accident is put back from the cloud.
