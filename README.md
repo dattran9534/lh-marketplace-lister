@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.5
+
+- **Listing a post in more groups:** groups it's already in now show greyed out with "✓ Posted" (at the bottom of the list), are never picked again, and the button counts only new groups ("Post to 2 new groups"). That includes the groups ticked on Facebook's form when the car was first posted, which the picker used to miss, and names that differ only in capitals or spacing. On the phone and the PC.
+
 ## What's new in 1.35.4
 
 - **Descriptions never comment on the miles.** No "low miles", "below average" or "only X miles"; the AI's text is rewritten if it does. (Cars written before this keep their text until you tap Rewrite.)

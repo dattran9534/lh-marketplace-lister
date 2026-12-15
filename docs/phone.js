@@ -629,7 +629,7 @@
       else {
         if (v) b('New first photo', () => request('heroTest', { vehicleId: v.id, title: f.title }, 'New first photo requested'));
         if (v) b('Things to mention', () => { $('#dNotes').focus(); $('#dNotes').scrollIntoView({ block: 'center' }); });
-        b('List in groups', () => openGroups({ title: f.title, price: f.price, already: f.groups || [] }));
+        b('List in groups', () => openGroups({ title: f.title, price: f.price, already: postedGroups(fresh), unknown: !!(f.inGroups && !postedGroups(fresh).length) }));
         if (v && f.days >= 21 && !(v.relistedAt && Date.now() - v.relistedAt < 30 * 86400000)) b('Re-list fresh', () => { if (confirm('Take this post down and post the car again as new? Its saves and messages stay with the old post.')) request('relist', { vehicleId: v.id, title: f.title }, 'Re-list requested'); });
       }
       fx.appendChild(row);
@@ -647,7 +647,7 @@
       else { const p = document.createElement('p'); p.className = 'muted small'; p.textContent = f.inGroups ? 'In some groups. Tap Check to see which.' : 'Not in any groups yet.'; dg.appendChild(p); }
       const row = document.createElement('div'); row.className = 'btn-row';
       const add = document.createElement('button'); add.className = 'secondary'; add.textContent = 'List in groups';
-      add.onclick = () => openGroups({ title: f.title, price: f.price, already: f.groups || [] });
+      add.onclick = () => openGroups({ title: f.title, price: f.price, already: postedGroups(fresh), unknown: !!(f.inGroups && !postedGroups(fresh).length) });
       const chk = document.createElement('button'); chk.className = 'secondary'; chk.textContent = 'Check';
       chk.onclick = () => request('groupsCheck', { title: f.title, price: f.price }, 'Group check requested');
       if (f.status === 'Active') row.appendChild(add);
@@ -670,7 +670,7 @@
     if (v && !f && v.status !== 'posted') main.push(['Post to Facebook', postIt]);
     else if (f && f.id && f.status !== 'Sold') main.push(['Open on Facebook', openFb]);
     if (f && (f.status === 'Active' || f.status === 'Pending')) row.push(['Mark sold', () => { if (confirm(`Mark "${f.title}" as sold?`)) sold(); }]);
-    if (f && f.status === 'Active') row.push(['Groups', () => openGroups({ title: f.title, price: f.price, already: f.groups || [] })]);
+    if (f && f.status === 'Active') row.push(['Groups', () => openGroups({ title: f.title, price: f.price, already: postedGroups(fresh), unknown: !!(f.inGroups && !postedGroups(fresh).length) })]);
     if (f && f.status === 'Sold') row.push(['Mark available', () => request('action', { ...base, action: 'available' }, 'Mark available requested')]);
     if (f && f.status === 'Pending') more.push(['Mark available', () => request('action', { ...base, action: 'available' }, 'Mark available requested')]);
     if (f && f.status === 'Active') more.push(['Mark pending', () => request('action', { ...base, action: 'pending' }, 'Mark pending requested')]);
@@ -867,33 +867,50 @@
   $('#renewBtn').onclick = () => { closeS('menu'); request('renew', {}, 'Renew requested'); };
   // ---------- groups: pick which groups a post goes to ----------
   let gState = null;
+  // Groups a post is already in: what Facebook showed, what the app posted, and the groups ticked
+  // on Facebook's form when the car was first posted.
+  const gNorm = (x) => String(x || '').toLowerCase().replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  function postedGroups(it) {
+    const out = [...((it.f && it.f.groups) || []), ...((it.v && it.v.groupsAtPost) || [])];
+    const seen = new Set();
+    return out.filter((n) => { const k = gNorm(n); if (!k || seen.has(k)) return false; seen.add(k); return true; });
+  }
   async function openGroups(target) {
     $('#gMsg').textContent = 'Loading your groups…';
     openS('groupSheet');
     let g = null;
     try { g = await cloud.account.getKey('lhGroups'); } catch (e) {}
     if (!g || !(g.list || []).length) { $('#gList').innerHTML = ''; $('#gGo').disabled = true; $('#gMsg').textContent = 'No groups yet. On the PC: Settings → Facebook groups → Sync my groups from Facebook. They show up here within a minute.'; return; }
-    const already = target.already || [];
-    gState = { g, target, chosen: new Set((g.chosen || []).filter((n) => !already.includes(n))), already };
-    $('#gTitle').textContent = target.all ? 'List all active posts in groups' : `List "${target.title}" in groups`;
-    $('#gSave').checked = false; $('#gFilter').value = ''; $('#gMsg').textContent = '';
+    const posted = new Set((target.already || []).map(gNorm));
+    const isPosted = (n) => posted.has(gNorm(n));
+    gState = { g, target, chosen: new Set((g.chosen || []).filter((n) => !isPosted(n) && g.list.includes(n))), isPosted };
+    $('#gTitle').textContent = target.all ? 'List all active posts in groups' : `List "${LHShared.unent(target.title)}" in groups`;
+    $('#gSave').checked = false; $('#gFilter').value = '';
+    const n = g.list.filter(isPosted).length;
+    $('#gMsg').textContent = target.unknown ? "Facebook says this post is in some groups but not which ones. Tap Check on the car first to grey them out."
+      : n && n >= g.list.length ? 'This post is already in all your groups.'
+      : n ? `Already in ${n} group${n === 1 ? '' : 's'} (greyed out).` : '';
     drawGroups();
   }
   function drawGroups() {
-    const { g, chosen, already } = gState;
+    const { g, chosen, isPosted } = gState;
     const q = $('#gFilter').value.toLowerCase();
     const box = $('#gList');
     box.innerHTML = '';
-    [...g.list].sort((a, b) => (chosen.has(b) - chosen.has(a)) || (already.includes(a) - already.includes(b))).filter((n) => !q || n.toLowerCase().includes(q)).forEach((n) => {
-      const l = document.createElement('label'); l.className = 'check-row g-row';
-      const c = document.createElement('input'); c.type = 'checkbox'; c.checked = chosen.has(n); c.disabled = already.includes(n);
+    // New groups first (picked ones on top), the ones it's already in at the bottom, greyed out.
+    [...g.list].sort((a, b) => (isPosted(a) - isPosted(b)) || (chosen.has(b) - chosen.has(a))).filter((n) => !q || n.toLowerCase().includes(q)).forEach((n) => {
+      const done = isPosted(n);
+      const l = document.createElement('label'); l.className = 'check-row g-row' + (done ? ' posted' : '');
+      const c = document.createElement('input'); c.type = 'checkbox'; c.checked = done || chosen.has(n); c.disabled = done;
       c.onchange = () => { if (c.checked && chosen.size >= 20) { c.checked = false; return; } c.checked ? chosen.add(n) : chosen.delete(n); countGroups(); };
-      const t = document.createElement('span'); t.textContent = n + (already.includes(n) ? ' (already posted)' : '');
-      l.append(c, t); box.appendChild(l);
+      const t = document.createElement('span'); t.textContent = n;
+      l.append(c, t);
+      if (done) { const tag = document.createElement('small'); tag.className = 'g-tag'; tag.textContent = '✓ Posted'; l.appendChild(tag); }
+      box.appendChild(l);
     });
     countGroups();
   }
-  function countGroups() { const n = gState.chosen.size; $('#gGo').disabled = !n; $('#gGo').textContent = n ? `Post to ${n} group${n === 1 ? '' : 's'}` : 'Pick groups'; }
+  function countGroups() { const n = gState.chosen.size; $('#gGo').disabled = !n; $('#gGo').textContent = n ? `Post to ${n} new group${n === 1 ? '' : 's'}` : 'Pick new groups'; }
   $('#gFilter').oninput = () => gState && drawGroups();
   $('#closeGroups').onclick = () => (closeS('groupSheet'));
   $('#groupSheet').onclick = (e) => { if (e.target.id === 'groupSheet') closeS('groupSheet'); };

@@ -328,3 +328,9 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-w
   .corner-status #sheet .close { top: 100px; right: auto; left: 20px; }
   .corner-status #sheet .photos { margin-top: 44px; }
 }
+
+/* Group picker: groups the post is already in stay visible, greyed out with a check. */
+.g-row.posted { opacity: .45; }
+.g-row.posted input { accent-color: var(--muted); }
+.g-row span { flex: 1; min-width: 0; }
+.g-tag { flex: none; font-size: 13px; color: var(--ok); font-weight: 600; }
