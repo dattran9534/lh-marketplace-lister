@@ -1,6 +1,6 @@
 {
-  "version": "1.35.7",
+  "version": "1.35.8",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/2ed147460347a653b803219b5faf156417152d7e/",
-  "notes": "Group posting no longer takes over your browser"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/c52bbe53c99cacd98f903687a680f58bc764a3f7/",
+  "notes": "Fixes group posting in the small window"
 }
