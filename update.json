@@ -1,6 +1,6 @@
 {
-  "version": "1.34.1",
+  "version": "1.34.2",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/42935210c716e5c5c37877c6183fc6aa43b797f2/",
-  "notes": "Fixes: posting form reopening, new cars showing as Sold; iPhone Duo corner"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/1956608cead348507a705593e09e2be0d6f27a41/",
+  "notes": "Fixes phone imports vanishing from the car list"
 }
