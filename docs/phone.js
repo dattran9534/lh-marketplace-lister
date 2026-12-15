@@ -62,12 +62,20 @@
     probe.remove();
     const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
     const touch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
-    document.documentElement.classList.toggle('corner-status', touch && (standalone || /Duo/i.test(navigator.userAgent)) && top < 20);
+    // iPhone Duo screens (outer 466 x 678, inner 626 x 890), in any orientation: the clock bubble
+    // floats over the top-right corner even when iOS reports a little top space (sideways, unfolded).
+    const [a, b] = [screen.width, screen.height].sort((x, y) => x - y);
+    const duo = [[466, 678], [626, 890]].some(([w, h]) => Math.abs(a - w) <= 6 && Math.abs(b - h) <= 6);
+    document.documentElement.classList.toggle('corner-status', touch && (standalone || /Duo/i.test(navigator.userAgent)) && (top < 20 || duo));
   }
 
   async function start() {
     cornerStatus();
-    addEventListener('resize', cornerStatus);
+    // Folding, unfolding and turning sideways settle a moment after the resize: check again then.
+    const recheck = () => { cornerStatus(); setTimeout(cornerStatus, 250); setTimeout(cornerStatus, 800); };
+    addEventListener('resize', recheck);
+    addEventListener('orientationchange', recheck);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) recheck(); });
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     lockZoom();
@@ -164,7 +172,8 @@
     card._swipe = true;
     let y0 = null, dy = 0;
     card.addEventListener('touchstart', (e) => {
-      if (innerWidth >= 600 || card.scrollTop > 0 || e.target.closest('textarea, input, select, .photos, .pe-grid, .g-list')) { y0 = null; return; }
+      const fromTop = e.touches[0].clientY - card.getBoundingClientRect().top;
+      if (innerWidth >= 600 || card.scrollTop > 0 || fromTop > 70 || e.target.closest('textarea, input, select, .photos, .pe-grid, .g-list')) { y0 = null; return; }
       y0 = e.touches[0].clientY; dy = 0; card.style.transition = 'none';
     }, { passive: true });
     card.addEventListener('touchmove', (e) => {
@@ -539,6 +548,7 @@
   function openSheet(it) {
     closePhotoEditor();
     const same = S.open && S.open.key === it.key;
+    sheetSig = '';
     S.open = it;
     openS('sheet');
     if (!same) { $('#sheet .sheet-card').scrollTop = 0; $$('#sheet details').forEach((d) => (d.open = false)); }
@@ -560,10 +570,26 @@
     document.querySelectorAll('#grid .card').forEach((c) => c.classList.toggle('sel', !!(S.open && c.__it && c.__it.key === S.open.key)));
   }
 
+  let sheetSig = '';
   function renderSheet() {
     // Refresh the open item from the latest data.
     const fresh = items().find((x) => x.key === S.open.key) || S.open;
     S.open = fresh;
+    // Nothing on this car changed (the regular refresh every few seconds): leave the page alone.
+    const sig = JSON.stringify([fresh.key, fresh.v, fresh.f, commandsFor(fresh).slice(0, 4).map((c) => [c.id, c.status, c.result]), pcOnline()]);
+    if (sig === sheetSig) return;
+    sheetSig = sig;
+    // Keep the part you're reading still while rows above it change (a new request line, say).
+    const card = $('#sheet .sheet-card');
+    // The rows below the request lines (groups, description, rewrite) are what you're reading when scrolled down.
+    const cells = $('.cells');
+    const anchor = cells && cells.getBoundingClientRect().top < card.getBoundingClientRect().bottom ? cells : null;
+    const before = card.scrollTop > 0 && anchor ? anchor.getBoundingClientRect().top : null;
+    try { drawSheet(fresh); } finally {
+      if (before != null) { const d = anchor.getBoundingClientRect().top - before; if (d) card.scrollTop += d; }
+    }
+  }
+  function drawSheet(fresh) {
     const { v, f } = fresh;
     $('#dTitle').textContent = titleOf(fresh);
     $('#dMeta').textContent = [statusOf(fresh), v && v.fb.mileage ? Number(v.fb.mileage).toLocaleString() + ' mi' : '', v && v.raw && v.raw.stock ? 'Stock ' + v.raw.stock : '', f && f.listedOn ? 'Listed ' + f.listedOn : '', f && f.status !== 'Sold' ? `${f.clicks || 0} clicks` + (f.cpd != null && f.days >= 2 ? ` (${f.cpd}/day${f.trend === 'up' ? ' ↑' : f.trend === 'down' ? ' ↓' : ''})` : '') : ''].filter(Boolean).join(' · ');

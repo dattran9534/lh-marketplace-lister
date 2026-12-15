@@ -311,8 +311,9 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-w
 .corner-status .sheet:not(.act) { padding-top: 96px; }
 .corner-status .sheet-card { max-height: calc(100dvh - 96px); }
 .corner-status #sheet .sheet-card { padding-top: 12px; }
-/* Every size: the filter row and search stop before the bubble. */
+/* Every size: the filter row, search and live status (its Cancel button) stop before the bubble. */
 .corner-status .filters { padding-right: 100px; }
+.corner-status .statusbar { margin-right: 100px; }
 @media (max-width: 759px) {
   /* Folded (outer screen): the bubble reaches down about 160px. Keep the filter row clear of it,
      and put the sheet's close button on the left. */

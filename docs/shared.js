@@ -149,7 +149,6 @@
     { id: 'carplay', re: /apple ?carplay|android auto/i, label: (t) => (/carplay/i.test(t) && /android auto/i.test(t) ? 'Apple CarPlay and Android Auto' : /carplay/i.test(t) ? 'Apple CarPlay' : 'Android Auto') },
     { id: 'heatedleather', test: (d, t) => /heated (front )?seats?/i.test(t) && /leather(?![\s-]?wrapped)/i.test(t), label: () => 'heated leather seats', covers: ['heated', 'leather'] },
     { id: 'roof', re: /moonroof|sunroof|panoramic/i, label: (t) => (/panoramic/i.test(t) ? 'a panoramic roof' : /moonroof/i.test(t) ? 'a moonroof' : 'a sunroof') },
-    { id: 'lowmiles', test: (d) => d.mileage && d.year && d.mileage < 60000 && d.mileage / Math.max(1, new Date().getFullYear() - d.year + 0.5) < 7500, label: () => 'low miles for the year' },
     { id: 'oneowner', re: /\bone owner\b|\b1[\s-]owner\b|single owner/i, label: () => 'a one owner history' },
     { id: 'remote', re: /remote (engine )?start/i, label: () => 'remote start' },
     { id: 'heated', re: /heated (front )?(seats?|steering)/i, label: () => 'heated seats' },
@@ -284,7 +283,6 @@
     if (f.personal && !f.fleetOrRental) positives.push('Personal vehicle, not a rental or fleet car');
     if (/^washington$/i.test(f.lastState) && f.personal) positives.push('Locally owned in Washington');
     if (f.recentlyServiced) positives.push('Recently serviced');
-    if (f.lowMileageOwner) positives.push('Driven fewer miles than average per year');
     if (f.greatReliability) positives.push('CARFAX rates its reliability as great');
     if (f.noOpenRecalls) positives.push('No open recalls');
     const negatives = [];
@@ -300,7 +298,8 @@
     if (!fb.mileage || !fb.year) return null;
     const age = Math.max(1, new Date().getFullYear() - Number(fb.year) + 0.5);
     const perYear = Math.round(fb.mileage / age / 100) * 100;
-    const level = perYear < 6000 && age >= 3 ? 'super' : perYear < 9500 ? 'low' : '';
+    // Dat's rule: never call the miles low (or comment on them at all) in a post.
+    const level = '';
     return { perYear, age, level };
   }
   function milesNote(fb) {
@@ -320,7 +319,6 @@
     const m = milesInfo(fb);
     if (m && m.level === 'super') out.push(`Only ${miles} miles on a ${year} ${model}. That's about ${m.perYear.toLocaleString('en-US')} miles a year when most cars do about 12,000`);
     else if (m && m.level === 'low') out.push(`${miles} miles, low for a ${year} (about ${m.perYear.toLocaleString('en-US')} a year)`);
-    else if (fb.mileage && age <= 2 && fb.mileage < 25000) out.push(`Barely broken in at ${miles} miles`);
     const cert = certifiedSentence(certifiedInfo(raw, carfax));
     if (cert) out.push(cert);
     if (has(/^One owner/)) out.push('One owner');
@@ -426,7 +424,6 @@
     const withBits = [];
     if (m && m.level === 'super') withBits.push(`only ${miles} miles (under half the usual miles for a ${year})`);
     else if (m && m.level === 'low') withBits.push(`low miles (${miles})`);
-    else if (fb.mileage && age <= 2 && fb.mileage < 25000) withBits.push(`only ${miles} miles`);
     if (serviced) withBits.push(here ? 'an excellent service history right here at Lynnwood Honda' : 'an excellent service history');
     const lead = `Recently arrived! ${name}${withBits.length ? ' with ' + joinList(withBits) : ''}.`;
     const will = willCertifyInfo(raw, carfax);

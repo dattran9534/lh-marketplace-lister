@@ -2,6 +2,12 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.4
+
+- **Descriptions never comment on the miles.** No "low miles", "below average" or "only X miles"; the AI's text is rewritten if it does. (Cars written before this keep their text until you tap Rewrite.)
+- **New groups show up by themselves.** Any group Facebook shows while the app posts, lists in groups or checks groups is added to Settings and the phone, and once a day, while you're away from the PC (8am to 9pm), the app re-reads your groups.
+- **Phone (iPhone Duo):** the Cancel button on the live status stays clear of the clock bubble; unfolded and sideways, the app now recognizes the bubble too. The car page no longer jumps while you edit the description (it only redraws when something changed, and keeps what you're reading in place), and a swipe only closes it from the top edge.
+
 ## What's new in 1.35.3
 
 - **The Pending tab is hidden** on the phone and the PC (and the PC's Pending count box). It comes back by itself only while a car is pending (for example one you marked pending on Facebook), so it never hides a car.
