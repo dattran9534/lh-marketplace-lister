@@ -37,94 +37,92 @@
   <!-- Main -->
   <section id="main" class="screen" hidden>
     <header class="bar">
-      <div>
+      <div class="titles">
         <h1>Inventory</h1>
         <p id="pcStatus" class="pc"><span class="dot"></span><span class="txt">Checking your PC…</span></p>
       </div>
       <div class="bar-actions">
-        <button id="addCarBtn" class="icon" aria-label="Add a car by link">＋</button>
-        <button id="refreshBtn" class="icon" aria-label="Refresh">⟳</button>
-        <button id="menuBtn" class="icon" aria-label="More">⋯</button>
+        <button id="addCarBtn" class="icon tinted" aria-label="Add a car">＋</button>
+        <button id="menuBtn" class="icon" aria-label="Settings">⋯</button>
       </div>
     </header>
     <div id="statusBar" class="statusbar" hidden></div>
-    <div class="stats" id="stats"></div>
-    <div class="switch-row">
-      <label class="switch"><input type="checkbox" id="swAutoPost"><span class="slider"></span><span><b>Auto post</b><small>Publish right after a car is imported</small></span></label>
-      <label class="switch"><input type="checkbox" id="swAutoRenew"><span class="slider"></span><span><b>Auto renew</b><small>Renew ready listings once a day</small></span></label>
-    </div>
-    <p id="switchNote" class="muted small switch-note" hidden></p>
     <div class="filters">
-      <div class="chips" id="chips">
-        <button data-f="all" class="chip active">All</button>
-        <button data-f="notposted" class="chip">Not posted</button>
-        <button data-f="Active" class="chip">Active</button>
-        <button data-f="Pending" class="chip">Pending</button>
-        <button data-f="Sold" class="chip">Sold</button>
+      <div class="seg" id="chips">
+        <button data-f="all" class="chip active">All <span class="n"></span></button>
+        <button data-f="notposted" class="chip">Not posted <span class="n"></span></button>
+        <button data-f="Active" class="chip">Active <span class="n"></span></button>
+        <button data-f="Pending" class="chip">Pending <span class="n"></span></button>
+        <button data-f="Sold" class="chip">Sold <span class="n"></span></button>
       </div>
       <div class="search-row">
-        <input id="search" type="search" placeholder="Search year, make, model">
-        <select id="sort" aria-label="Sort"></select>
+        <input id="search" type="search" placeholder="Search" autocomplete="off">
+        <span class="sort-btn" title="Sort"><span aria-hidden="true">⇅</span><select id="sort" aria-label="Sort"></select></span>
       </div>
     </div>
     <div id="grid" class="grid"></div>
-    <p id="empty" class="muted center" hidden>No cars yet. Import one on the PC, or tap ＋ to add one by link.</p>
-    <div id="activity" class="activity"></div>
+    <p id="empty" class="muted center" hidden>No cars here. Tap ＋ to add one.</p>
+    <div class="bottom-space"></div>
   </section>
 
-  <!-- Car details (bottom sheet) -->
+  <!-- Car details -->
   <div id="sheet" class="sheet" hidden>
     <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="dTitle">
       <div class="grab"></div>
       <button id="closeSheet" class="icon close" aria-label="Close">✕</button>
       <div id="dPhotos" class="photos"></div>
-      <div class="photo-actions">
-        <label class="btn secondary"><input id="addPhotos" type="file" accept="image/*" multiple hidden>Add photos</label>
-        <button id="editPhotosBtn" class="secondary">Edit photos</button>
-      </div>
+      <input id="addPhotos" type="file" accept="image/*" multiple hidden>
       <div id="photoEditor" class="photo-editor" hidden>
         <p class="muted small">Tap a photo to show or hide it. ◀ moves it earlier, ★ makes it the first photo. Facebook uses the first 20 shown.</p>
         <div id="peGrid" class="pe-grid"></div>
         <div class="pe-actions"><button id="peCancel" class="link">Cancel</button><button id="peSave" class="primary">Save order</button></div>
       </div>
-      <div class="photo-msg-row">
-        <span id="photoMsg" class="muted small"></span>
-      </div>
+      <p id="photoMsg" class="muted small photo-msg"></p>
       <h2 id="dTitle"></h2>
       <p id="dMeta" class="muted"></p>
-      <div class="price-row">
-        <span id="dPrice" class="price"></span>
-        <button id="dPriceBtn" class="link">Change price</button>
-      </div>
+      <button id="dPriceBtn" class="price-btn" aria-label="Change price"><span id="dPrice" class="price"></span><span class="edit-hint">Edit</span></button>
       <div id="dPriceEdit" class="price-edit" hidden>
         <span>$</span><input id="dPriceInput" type="number" inputmode="numeric" min="0">
         <button id="dPriceSave" class="primary">Save</button>
         <button id="dPriceCancel" class="link">Cancel</button>
       </div>
-      <div id="dFixes" class="d-groups d-fixes" hidden></div>
-      <div id="dGroups" class="d-groups" hidden></div>
+      <div id="dFixes" class="notice" hidden></div>
       <div id="dActions" class="actions"></div>
       <div id="dRequests" class="requests"></div>
-      <div id="dDetails" class="details" hidden>
-        <h3>Listing details</h3>
-        <div id="dGrid" class="dgrid"></div>
-        <label class="check-row"><input type="checkbox" data-f="cleanTitle"> This vehicle has a clean title</label>
-        <button id="dDetailsSave" class="secondary">Save details</button>
-      </div>
-      <div id="dNotesBox">
-        <label class="field">Things to mention in the description
-          <textarea id="dNotes" rows="2" placeholder="e.g. new timing belt done, no smoke, no pets"></textarea>
-        </label>
-        <label class="field">CARFAX link (optional, if it's not on the dealer page)
-          <input id="dCarfax" type="url" inputmode="url" autocomplete="off" placeholder="Paste from CARFAX or your work app">
-        </label>
-        <button id="dNotesGo" class="secondary">Save and rewrite description</button>
-      </div>
-      <div id="dDescBox">
-        <h3>Description</h3>
-        <textarea id="dDesc" rows="7"></textarea>
-        <button id="dDescSave" class="secondary">Save description</button>
-        <button id="dDescFb" class="secondary" hidden>Save and update on Facebook</button>
+
+      <div class="cells">
+        <details id="dGroupsCell" class="cell" hidden>
+          <summary><span>Groups</span><span id="dGroupsSum" class="val"></span></summary>
+          <div id="dGroups" class="cell-body"></div>
+        </details>
+        <details id="dDescBox" class="cell">
+          <summary><span>Description</span><span class="val">Edit</span></summary>
+          <div class="cell-body">
+            <textarea id="dDesc" rows="8"></textarea>
+            <button id="dDescSave" class="secondary">Save description</button>
+            <button id="dDescFb" class="secondary" hidden>Save and update on Facebook</button>
+          </div>
+        </details>
+        <details id="dNotesBox" class="cell">
+          <summary><span>Rewrite with AI</span><span class="val"></span></summary>
+          <div class="cell-body">
+            <label class="field">Things to mention
+              <textarea id="dNotes" rows="2" placeholder="e.g. new timing belt done, no smoke, no pets"></textarea>
+            </label>
+            <label class="field">CARFAX link (optional)
+              <input id="dCarfax" type="url" inputmode="url" autocomplete="off" placeholder="Paste from CARFAX or your work app">
+            </label>
+            <button id="dNotesGo" class="primary">Save and rewrite description</button>
+          </div>
+        </details>
+        <details id="dDetails" class="cell" hidden>
+          <summary><span>Listing details</span><span class="val"></span></summary>
+          <div class="cell-body">
+            <div id="dGrid" class="dgrid"></div>
+            <label class="check-row"><input type="checkbox" data-f="cleanTitle"> This vehicle has a clean title</label>
+            <button id="dDetailsSave" class="secondary">Save details</button>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -183,17 +181,41 @@
     </div>
   </div>
 
-  <!-- Menu -->
+  <!-- Settings -->
   <div id="menu" class="sheet" hidden>
-    <div class="sheet-card small-card">
+    <div class="sheet-card settings">
       <div class="grab"></div>
-      <p id="whoAmI" class="muted"></p>
-      <button id="syncFbBtn" class="secondary big">Ask PC to sync with Facebook</button>
-      <button id="renewBtn" class="secondary big">Ask PC to renew listings</button>
-      <button id="groupsAllBtn" class="secondary big">List all active posts in groups</button>
-      <button id="installHelpBtn" class="secondary big">How to add to Home Screen</button>
-      <button id="signOutBtn" class="link big">Sign out</button>
-      <p id="installHelp" class="muted small" hidden>In Safari, tap the Share button (square with an arrow), then <b>Add to Home Screen</b>. It opens like an app after that.</p>
+      <div class="sheet-head"><h2>Settings</h2><button id="closeMenu" class="link done">Done</button></div>
+      <h4 class="sec">Automatic</h4>
+      <div class="group">
+        <label class="row switch"><span><b>Auto post</b><small>Publish right after a car is imported</small></span><input type="checkbox" id="swAutoPost"><span class="slider"></span></label>
+        <label class="row switch"><span><b>Auto renew</b><small>Renew ready listings once a day</small></span><input type="checkbox" id="swAutoRenew"><span class="slider"></span></label>
+      </div>
+      <p id="switchNote" class="foot" hidden></p>
+      <h4 class="sec">Ask your PC</h4>
+      <div class="group">
+        <button id="syncFbBtn" class="row">Sync with Facebook</button>
+        <button id="renewBtn" class="row">Renew listings now</button>
+        <button id="groupsAllBtn" class="row">List all active posts in groups</button>
+        <button id="refreshBtn" class="row">Refresh this screen</button>
+      </div>
+      <h4 class="sec" id="activityHead" hidden>Recent activity</h4>
+      <div id="activity" class="group activity"></div>
+      <h4 class="sec">Account</h4>
+      <div class="group">
+        <div id="whoAmI" class="row static muted"></div>
+        <button id="installHelpBtn" class="row">Add to Home Screen</button>
+        <button id="signOutBtn" class="row red">Sign out</button>
+      </div>
+      <p id="installHelp" class="foot" hidden>In Safari, tap the Share button (square with an arrow), then <b>Add to Home Screen</b>. It opens like an app after that.</p>
+    </div>
+  </div>
+
+  <!-- Choices for a car (iOS-style action sheet) -->
+  <div id="actSheet" class="sheet act" hidden>
+    <div class="act-card">
+      <div id="actList" class="act-list"></div>
+      <button id="actCancel" class="act-cancel">Cancel</button>
     </div>
   </div>
 

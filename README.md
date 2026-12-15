@@ -2,6 +2,14 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.0
+
+A calmer, simpler look on both the phone and the PC, closer to an Apple app.
+
+- **Phone:** the counts now sit in the filter tabs (no more four boxes under the clock bubble). Auto post, Auto renew, the PC requests and recent activity moved into Settings (⋯). A car shows one main button (Post, or Open on Facebook), Mark sold and Groups, and a **More** list for everything else. Description, rewrite and details fold into tidy rows. Sheets slide up and down smoothly and can be swiped down to close; tap the price to change it.
+- **PC:** one link box and one Import button (notes, CARFAX and "no website link" are under More options). Sync with Facebook stays out front; the switches and the less common tools are in the **More** menu. Each car card shows its main buttons and a ⋯ menu. Settings open by section.
+- **Vehicle editor:** a car closes in the editor once it's posted (it leaves the "Not posted" list), instead of staying open.
+
 ## What's new in 1.34.3
 
 - **Removed: holding posts for busy Marketplace hours.** Posting now goes out right away (still one at a time at the safe pace), with no "post at the busy time?" question. Auto renew runs once a day between 9am and 7pm. Cars that were waiting for busy hours go out on the normal schedule after the update.

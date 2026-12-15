@@ -132,8 +132,66 @@
     const el = $('#toast');
     el.textContent = t;
     el.hidden = false;
+    requestAnimationFrame(() => el.classList.add('show'));
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => (el.hidden = true), 3200);
+    toastTimer = setTimeout(() => { el.classList.remove('show'); toastTimer = setTimeout(() => (el.hidden = true), 250); }, 3200);
+  }
+
+  // ---------- sheets: slide up / down like iOS ----------
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function openS(id) {
+    const el = $('#' + id);
+    clearTimeout(el._hideT);
+    if (!el.hidden && el.classList.contains('show')) return;
+    el.hidden = false;
+    el.getBoundingClientRect(); // start from the closed position
+    requestAnimationFrame(() => el.classList.add('show'));
+    swipeToClose(el, () => closeS(id));
+  }
+  function closeS(id, then) {
+    const el = $('#' + id);
+    if (el.hidden) { if (then) then(); return; }
+    el.classList.remove('show');
+    const card = el.firstElementChild;
+    if (card) card.style.transform = '';
+    clearTimeout(el._hideT);
+    el._hideT = setTimeout(() => { el.hidden = true; if (then) then(); }, reduce() ? 0 : 280);
+  }
+  // Drag the card down from the top to close it (phone layout only).
+  function swipeToClose(el, close) {
+    const card = el.firstElementChild;
+    if (!card || card._swipe) return;
+    card._swipe = true;
+    let y0 = null, dy = 0;
+    card.addEventListener('touchstart', (e) => {
+      if (innerWidth >= 600 || card.scrollTop > 0 || e.target.closest('textarea, input, select, .photos, .pe-grid, .g-list')) { y0 = null; return; }
+      y0 = e.touches[0].clientY; dy = 0; card.style.transition = 'none';
+    }, { passive: true });
+    card.addEventListener('touchmove', (e) => {
+      if (y0 == null) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      if (dy > 0) card.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    card.addEventListener('touchend', () => {
+      if (y0 == null) return;
+      card.style.transition = '';
+      if (dy > 110) close(); else card.style.transform = '';
+      y0 = null;
+    });
+  }
+
+  // iOS-style action sheet: a list of choices that slides up from the bottom.
+  function actionSheet(choices) {
+    const list = $('#actList');
+    list.innerHTML = '';
+    choices.forEach(([label, fn, cls]) => {
+      const b = document.createElement('button');
+      b.className = 'act-btn' + (cls ? ' ' + cls : '');
+      b.textContent = label;
+      b.onclick = () => closeS('actSheet', fn);
+      list.appendChild(b);
+    });
+    openS('actSheet');
   }
 
   // ---------- data ----------
@@ -141,7 +199,6 @@
   async function load(quiet) {
     if (loading) return;
     loading = true;
-    if (!quiet) $('#refreshBtn').classList.add('spin');
     try {
       const [veh, fb, cmds] = await Promise.all([
         cloud.db.select('vehicles', 'deleted=eq.false&order=updated_at.desc'),
@@ -164,7 +221,6 @@
       else if (!quiet) toast(e.message);
     } finally {
       loading = false;
-      $('#refreshBtn').classList.remove('spin');
     }
   }
 
@@ -315,8 +371,8 @@
     const statsSig = JSON.stringify(stats);
     if (statsSig !== lastStats) {
       lastStats = statsSig;
-      $('#stats').innerHTML = '';
-      stats.forEach(([l, n]) => { const d = document.createElement('div'); d.className = 'stat'; d.innerHTML = '<b></b><span></span>'; $('b', d).textContent = n; $('span', d).textContent = l; $('#stats').appendChild(d); });
+      const n = { all: all.length, notposted: stats[1][1], Active: stats[0][1], Pending: stats[2][1], Sold: stats[3][1] };
+      $$('#chips .chip').forEach((b) => { $('.n', b).textContent = n[b.dataset.f] || ''; });
     }
 
     const q = S.search.toLowerCase();
@@ -470,27 +526,27 @@
     if (sig === lastActivity) return;
     lastActivity = sig;
     box.innerHTML = '';
-    if (!recent.length) return;
-    const h = document.createElement('h3');
-    h.textContent = 'Recent requests';
-    box.appendChild(h);
+    $('#activityHead').hidden = box.hidden = !recent.length;
     recent.forEach((c) => box.appendChild(cmdRow(c)));
   }
 
   // ---------- car sheet ----------
   function openSheet(it) {
     closePhotoEditor();
+    const same = S.open && S.open.key === it.key;
     S.open = it;
-    $('#sheet').hidden = false;
+    openS('sheet');
+    if (!same) { $('#sheet .sheet-card').scrollTop = 0; $$('#sheet details').forEach((d) => (d.open = false)); }
     document.body.classList.add('noscroll', 'detail-open');
     markOpenCard();
     $('#dPriceEdit').hidden = true;
+    $('#dPriceBtn').hidden = false;
     msg('#photoMsg', '');
     renderSheet();
   }
   function closeSheet() {
     S.open = null;
-    $('#sheet').hidden = true;
+    closeS('sheet');
     document.body.classList.remove('noscroll', 'detail-open');
     markOpenCard();
   }
@@ -517,7 +573,6 @@
     if (imgs.length) imgs.forEach((im) => { const wrap = document.createElement('div'); wrap.className = 'ph-frame'; const img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; setImg(img, im); wrap.appendChild(img); ph.appendChild(wrap); });
     else if (f && f.photo) { const wrap = document.createElement('div'); wrap.className = 'ph-frame'; const img = document.createElement('img'); img.src = f.photo; wrap.appendChild(img); ph.appendChild(wrap); }
     }
-    $('.photo-actions').hidden = !v;
     const stockNow = v && imgs.length > 0 && imgs.every((i) => STOCK.test(i.url || ''));
     if (stockNow) msg('#photoMsg', "This is the dealer's generic catalog picture, not the actual car. Tap Add photos to use your own.");
     $('#dDescBox').hidden = !v;
@@ -553,48 +608,62 @@
     // Which groups this post is in.
     const dg = $('#dGroups');
     const gs = (f && f.groups) || [];
-    dg.hidden = !f || f.status === 'Sold';
-    if (!dg.hidden) {
+    $('#dGroupsCell').hidden = !f || f.status === 'Sold';
+    if (f && f.status !== 'Sold') {
+      $('#dGroupsSum').textContent = gs.length ? `In ${gs.length}` : f.inGroups ? 'Yes' : 'None yet';
       dg.innerHTML = '';
-      const h = document.createElement('b');
-      h.textContent = gs.length ? `In ${gs.length} group${gs.length === 1 ? '' : 's'}` : f.inGroups ? 'In groups (tap Check groups to see which)' : 'Not in any groups yet';
-      dg.appendChild(h);
       if (gs.length) { const ul = document.createElement('ul'); gs.forEach((g) => { const li = document.createElement('li'); li.textContent = g; ul.appendChild(li); }); dg.appendChild(ul); }
-      const chk = document.createElement('button');
-      chk.className = 'link'; chk.textContent = 'Check groups on Facebook';
+      else { const p = document.createElement('p'); p.className = 'muted small'; p.textContent = f.inGroups ? 'In some groups. Tap Check to see which.' : 'Not in any groups yet.'; dg.appendChild(p); }
+      const row = document.createElement('div'); row.className = 'btn-row';
+      const add = document.createElement('button'); add.className = 'secondary'; add.textContent = 'List in groups';
+      add.onclick = () => openGroups({ title: f.title, price: f.price, already: f.groups || [] });
+      const chk = document.createElement('button'); chk.className = 'secondary'; chk.textContent = 'Check';
       chk.onclick = () => request('groupsCheck', { title: f.title, price: f.price }, 'Group check requested');
-      dg.appendChild(chk);
+      if (f.status === 'Active') row.appendChild(add);
+      row.appendChild(chk);
+      dg.appendChild(row);
     }
     const acts = $('#dActions');
     acts.innerHTML = '';
-    const add = (label, cls, fn) => { const b = document.createElement('button'); b.className = cls; b.textContent = label; b.onclick = fn; acts.appendChild(b); };
     const busy = commandsFor(fresh).some(isPending);
-    if (v && !f && v.status !== 'posted') add('Post to Facebook', 'primary', async () => {
+    const mk = (label, cls, fn) => { const b = document.createElement('button'); b.className = cls; b.textContent = label; b.onclick = fn; if (busy && label !== 'Open on Facebook' && label !== 'More') b.disabled = true; return b; };
+    const main = [], row = [], more = [];
+    const base = f ? { title: f.title, price: f.price, listedOn: f.listedOn, vehicleId: v ? v.id : '' } : null;
+    const postIt = async () => {
       if (detailsDirty && confirm('Save your changes to the details first?')) await saveDetails();
       closeSheet();
       await request('post', { vehicleId: v.id, title: titleOf(fresh) }, 'Posting requested');
-    });
-    if (v && v.raw && v.raw.sourceUrl && (!f || f.status !== 'Sold')) add('Use dealer website photos', 'secondary', () => {
+    };
+    const sold = () => request('action', { ...base, action: 'sold' }, 'Mark sold requested');
+    const openFb = () => openFacebook(f.id);
+    if (v && !f && v.status !== 'posted') main.push(['Post to Facebook', postIt]);
+    else if (f && f.id && f.status !== 'Sold') main.push(['Open on Facebook', openFb]);
+    if (f && (f.status === 'Active' || f.status === 'Pending')) row.push(['Mark sold', () => { if (confirm(`Mark "${f.title}" as sold?`)) sold(); }]);
+    if (f && f.status === 'Active') row.push(['Groups', () => openGroups({ title: f.title, price: f.price, already: f.groups || [] })]);
+    if (f && f.status === 'Sold') row.push(['Mark available', () => request('action', { ...base, action: 'available' }, 'Mark available requested')]);
+    if (f && f.status === 'Pending') more.push(['Mark available', () => request('action', { ...base, action: 'available' }, 'Mark available requested')]);
+    if (f && f.status === 'Active') more.push(['Mark pending', () => request('action', { ...base, action: 'pending' }, 'Mark pending requested')]);
+    if (v) more.push(['Edit photos', openPhotoEditor], ['Add photos', () => $('#addPhotos').click()]);
+    if (v && f && f.status !== 'Sold') more.push(['Update photos on Facebook', () => {
+      const n = (v.images || []).filter((i) => i.on).slice(0, 20).length;
+      if (!n) return toast('Show at least one photo first (Edit photos).');
+      if (confirm(`Replace the photos on Facebook with the ${n} photo${n === 1 ? '' : 's'} shown here?`)) request('photos', { ...base, fbId: f.id || '' }, 'Photo update requested');
+    }]);
+    if (v && v.raw && v.raw.sourceUrl && (!f || f.status !== 'Sold')) more.push(['Use dealer website photos', () => {
       if (confirm(`Replace this car's photos with the photos on the dealer website?${f ? '\n\nThe photos on the live Facebook post get replaced too.' : ''}\n\nYour own photos are taken off this car.`)) request('dealerPhotos', { vehicleId: v.id, title: titleOf(fresh) }, 'Dealer photos requested');
-    });
-    if (v && v.raw && v.raw.sourceUrl) add('Refresh from dealer site', 'secondary', () => {
+    }]);
+    if (v && v.raw && v.raw.sourceUrl) more.push(['Refresh from dealer site', () => {
       if (confirm('Re-import this car from lynnwoodhonda.com? Price, miles, photos and CARFAX get updated. Your own description edits are kept.')) request('import', { url: v.raw.sourceUrl, title: titleOf(fresh), vehicleId: v.id }, 'Refresh requested');
-    });
-    if (f) {
-      const base = { title: f.title, price: f.price, listedOn: f.listedOn, vehicleId: v ? v.id : '' };
-      if (v && f.status !== 'Sold') add('Update photos on Facebook', 'secondary wide', () => {
-        const n = (v.images || []).filter((i) => i.on).slice(0, 20).length;
-        if (!n) return toast('Show at least one photo first (Edit photos).');
-        if (confirm(`Replace the photos on Facebook with the ${n} photo${n === 1 ? '' : 's'} shown here?`)) request('photos', { ...base, fbId: f.id || '' }, 'Photo update requested');
-      });
-      if (f.status === 'Active' || f.status === 'Pending') add('Mark sold', 'secondary', () => request('action', { ...base, action: 'sold' }, 'Mark sold requested'));
-      if (f.status === 'Active') add('Mark pending', 'secondary', () => request('action', { ...base, action: 'pending' }, 'Mark pending requested'));
-      if (f.status === 'Active') add(f.groups && f.groups.length ? `List in groups (in ${f.groups.length})` : 'List in groups', 'secondary', () => openGroups({ title: f.title, price: f.price, already: f.groups || [] }));
-      if (f.status === 'Sold') add('Mark available', 'secondary', () => request('action', { ...base, action: 'available' }, 'Mark available requested'));
-      if (f.id) add('Open on Facebook', 'link', () => openFacebook(f.id));
-      add('Delete', 'danger', () => { if (confirm(`Delete "${f.title}" from Facebook? This can't be undone.`)) request('action', { ...base, action: 'delete' }, 'Delete requested'); });
+    }]);
+    if (f && f.id && f.status === 'Sold') more.push(['Open on Facebook', openFb]);
+    if (f) more.push(['Delete from Facebook', () => { if (confirm(`Delete "${f.title}" from Facebook? This can't be undone.`)) request('action', { ...base, action: 'delete' }, 'Delete requested'); }, 'red']);
+    main.forEach(([l, fn]) => acts.appendChild(mk(l, 'primary main-btn', fn)));
+    if (row.length || more.length) {
+      const r = document.createElement('div'); r.className = 'btn-row';
+      row.forEach(([l, fn]) => r.appendChild(mk(l, 'secondary', fn)));
+      if (more.length) r.appendChild(mk('More', 'secondary', () => actionSheet(more.map(([l, fn, c]) => [l, busy && !/Open on Facebook|Edit photos/.test(l) ? () => toast('Wait for the PC to finish the last request.') : fn, c]))));
+      acts.appendChild(r);
     }
-    $$('button', acts).forEach((b) => (b.disabled = busy && !/Open on Facebook/.test(b.textContent)));
 
     const reqs = commandsFor(fresh).slice(0, 4);
     const rbox = $('#dRequests');
@@ -609,13 +678,12 @@
     if (!v) return;
     draft = (v.images || []).map((im) => ({ ...im }));
     $('#photoEditor').hidden = false;
-    $('#editPhotosBtn').hidden = true;
     renderPhotoEditor();
+    $('#photoEditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function closePhotoEditor() {
     draft = null;
     $('#photoEditor').hidden = true;
-    $('#editPhotosBtn').hidden = false;
   }
   function renderPhotoEditor() {
     const g = $('#peGrid');
@@ -754,20 +822,23 @@
 
   // ---------- wire up ----------
   $('#loginForm').addEventListener('submit', (e) => { e.preventDefault(); signIn(); });
-  $('#refreshBtn').onclick = () => load();
+  $('#refreshBtn').onclick = () => { closeS('menu'); load(); };
   $('#closeSheet').onclick = closeSheet;
   $('#sheet').onclick = (e) => { if (e.target.id === 'sheet') closeSheet(); };
-  $('#menu').onclick = (e) => { if (e.target.id === 'menu') $('#menu').hidden = true; };
-  $('#menuBtn').onclick = () => ($('#menu').hidden = false);
+  $('#menu').onclick = (e) => { if (e.target.id === 'menu') closeS('menu'); };
+  $('#closeMenu').onclick = () => closeS('menu');
+  $('#actSheet').onclick = (e) => { if (e.target.id === 'actSheet') closeS('actSheet'); };
+  $('#actCancel').onclick = () => closeS('actSheet');
+  $('#menuBtn').onclick = () => openS('menu');
   $('#installHelpBtn').onclick = () => ($('#installHelp').hidden = false);
   $('#signOutBtn').onclick = async () => { await cloud.signOut(); location.reload(); };
-  $('#syncFbBtn').onclick = () => { $('#menu').hidden = true; request('sync', {}, 'Sync requested'); };
-  $('#renewBtn').onclick = () => { $('#menu').hidden = true; request('renew', {}, 'Renew requested'); };
+  $('#syncFbBtn').onclick = () => { closeS('menu'); request('sync', {}, 'Sync requested'); };
+  $('#renewBtn').onclick = () => { closeS('menu'); request('renew', {}, 'Renew requested'); };
   // ---------- groups: pick which groups a post goes to ----------
   let gState = null;
   async function openGroups(target) {
     $('#gMsg').textContent = 'Loading your groups…';
-    $('#groupSheet').hidden = false;
+    openS('groupSheet');
     let g = null;
     try { g = await cloud.account.getKey('lhGroups'); } catch (e) {}
     if (!g || !(g.list || []).length) { $('#gList').innerHTML = ''; $('#gGo').disabled = true; $('#gMsg').textContent = 'No groups yet. On the PC: Settings → Facebook groups → Sync my groups from Facebook. They show up here within a minute.'; return; }
@@ -793,20 +864,20 @@
   }
   function countGroups() { const n = gState.chosen.size; $('#gGo').disabled = !n; $('#gGo').textContent = n ? `Post to ${n} group${n === 1 ? '' : 's'}` : 'Pick groups'; }
   $('#gFilter').oninput = () => gState && drawGroups();
-  $('#closeGroups').onclick = () => ($('#groupSheet').hidden = true);
-  $('#groupSheet').onclick = (e) => { if (e.target.id === 'groupSheet') $('#groupSheet').hidden = true; };
+  $('#closeGroups').onclick = () => (closeS('groupSheet'));
+  $('#groupSheet').onclick = (e) => { if (e.target.id === 'groupSheet') closeS('groupSheet'); };
   $('#gGo').onclick = async () => {
     const { g, target, chosen } = gState;
     const groups = [...chosen];
     $('#gGo').disabled = true;
     try {
       if ($('#gSave').checked) await cloud.account.setKey('lhGroups', { ...g, chosen: groups, at: Date.now() });
-      $('#groupSheet').hidden = true;
+      closeS('groupSheet');
       if (target.all) await request('groupsAll', { groups }, 'All active posts lined up for groups');
       else await request('groups', { title: target.title, price: target.price, groups }, 'Group listing requested');
     } catch (e) { $('#gMsg').textContent = e.message; $('#gGo').disabled = false; }
   };
-  $('#groupsAllBtn').onclick = () => { $('#menu').hidden = true; openGroups({ all: true }); };
+  $('#groupsAllBtn').onclick = () => { closeS('menu'); openGroups({ all: true }); };
 
   // ---------- add a car (link + optional photos from this phone) ----------
   let addFiles = [];
@@ -831,10 +902,10 @@
     $('#addUrl').value = ''; $('#addNotes').value = ''; $('#addCarfax').value = ''; $('#addMsg').textContent = ''; $('#addGo').disabled = false;
     $('#addManual').hidden = true; $('#addUrlField').hidden = false; $('#addPhotosLbl').textContent = 'Add your photos (optional)'; $('#addManualToggle').textContent = 'Not on the website yet? Add it with the VIN';
     ['mVin', 'mYear', 'mMake', 'mModel', 'mTrim', 'mMiles', 'mPrice'].forEach((id) => { $('#' + id).value = ''; }); $('#mVinMsg').textContent = ''; manualDecoded = null;
-    $('#addSheet').hidden = false;
+    openS('addSheet');
   };
-  $('#closeAdd').onclick = () => ($('#addSheet').hidden = true);
-  $('#addSheet').onclick = (e) => { if (e.target.id === 'addSheet') $('#addSheet').hidden = true; };
+  $('#closeAdd').onclick = () => (closeS('addSheet'));
+  $('#addSheet').onclick = (e) => { if (e.target.id === 'addSheet') closeS('addSheet'); };
   $('#addCarPhotos').onchange = (e) => { addFiles.push(...e.target.files); e.target.value = ''; renderAddThumbs(); };
   // A car that isn't on the website yet: VIN lookup fills year, make, model, trim and drive.
   let manualDecoded = null;
@@ -882,7 +953,7 @@
         await cloud.photos.upload(path, await shrink(f));
         photos.push(path);
       }
-      $('#addSheet').hidden = true;
+      closeS('addSheet');
       await request('import', { url: manual ? '' : url, manual, carfaxUrl, photos, onlyMine: !!manual || (photos.length > 0 && $('#onlyMine').checked), highlights: $('#addNotes').value.trim() }, manual ? `${manual.year} ${manual.make} ${manual.model} requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : photos.length ? `Import requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : 'Import requested');
     } catch (e) {
       $('#addMsg').textContent = `Upload stopped: ${e.message}`;
@@ -895,8 +966,8 @@
   $('#sort').value = S.sort;
   $('#sort').onchange = () => { S.sort = $('#sort').value; try { localStorage.setItem('lhSort', S.sort); } catch (e) {} render(); };
   $$('#chips .chip').forEach((b) => (b.onclick = () => { S.filter = b.dataset.f; $$('#chips .chip').forEach((x) => x.classList.toggle('active', x === b)); render(); }));
-  $('#dPriceBtn').onclick = () => { $('#dPriceEdit').hidden = false; $('#dPriceInput').value = priceOf(S.open) || ''; $('#dPriceInput').focus(); };
-  $('#dPriceCancel').onclick = () => ($('#dPriceEdit').hidden = true);
+  $('#dPriceBtn').onclick = () => { if (!S.open || !priceOf(S.open)) return; $('#dPriceEdit').hidden = false; $('#dPriceBtn').hidden = true; $('#dPriceInput').value = priceOf(S.open) || ''; $('#dPriceInput').focus(); };
+  $('#dPriceCancel').onclick = () => { $('#dPriceEdit').hidden = true; $('#dPriceBtn').hidden = false; };
   $('#dPriceSave').onclick = savePrice;
   $('#dDescSave').onclick = saveDesc;
   $('#dDetailsSave').onclick = saveDetails;
@@ -924,7 +995,6 @@
   };
   $('#swAutoPost').onchange = (e) => setSwitch('autoPost', e.target.checked, e.target);
   $('#swAutoRenew').onchange = (e) => setSwitch('autoRenew', e.target.checked, e.target);
-  $('#editPhotosBtn').onclick = openPhotoEditor;
   $('#peCancel').onclick = closePhotoEditor;
   $('#peSave').onclick = savePhotoEditor;
   $('#addPhotos').onchange = (e) => { addPhotos([...e.target.files]); e.target.value = ''; };
