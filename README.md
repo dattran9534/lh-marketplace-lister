@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.7
+
+- **Posting to groups (and Mark sold, Delete, Check groups) no longer takes over your browser.** Facebook only opens its ⋯ menu on screen, so these now run in their own small window in the corner that doesn't take focus: you keep typing and clicking where you are, and it closes by itself when done. (It still comes forward if Facebook asks you to log in.)
+
 ## What's new in 1.35.6
 
 - **Sync with Facebook** no longer turns grey while a sync runs (the app syncs by itself when it opens). It shows "Syncing…" with a spinner, a click during a sync says it's already syncing, and a sync that seems stuck for 4 minutes can be started again.
