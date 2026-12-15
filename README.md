@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.8
+
+- **Fixed: "List in more places is not offered"** in the new small window. Facebook draws two ⋯ buttons per listing (one for wide windows, one for narrow ones) and the app clicked the hidden one. It now clicks the one on screen (and tries the other if needed), and the window is wide enough for Facebook's normal layout. Still doesn't take focus.
+
 ## What's new in 1.35.7
 
 - **Posting to groups (and Mark sold, Delete, Check groups) no longer takes over your browser.** Facebook only opens its ⋯ menu on screen, so these now run in their own small window in the corner that doesn't take focus: you keep typing and clicking where you are, and it closes by itself when done. (It still comes forward if Facebook asks you to log in.)
