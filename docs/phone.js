@@ -373,6 +373,10 @@
       lastStats = statsSig;
       const n = { all: all.length - stats[3][1], notposted: stats[1][1], Active: stats[0][1], Pending: stats[2][1], Sold: stats[3][1] };
       $$('#chips .chip').forEach((b) => { $('.n', b).textContent = n[b.dataset.f] || ''; });
+      // Pending only shows up when a car is pending.
+      const pend = $('#chips .chip[data-f="Pending"]');
+      if (pend) pend.hidden = !n.Pending;
+      if (!n.Pending && S.filter === 'Pending') { S.filter = 'all'; $$('#chips .chip').forEach((x) => x.classList.toggle('active', x.dataset.f === 'all')); }
     }
 
     const q = S.search.toLowerCase();

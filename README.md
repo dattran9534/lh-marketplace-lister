@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.3
+
+- **The Pending tab is hidden** on the phone and the PC (and the PC's Pending count box). It comes back by itself only while a car is pending (for example one you marked pending on Facebook), so it never hides a car.
+
 ## What's new in 1.35.2
 
 - **Sold cars are hidden from "All"** on the phone and the PC dashboard. They're still under the **Sold** tab.
