@@ -1,6 +1,6 @@
 {
-  "version": "1.35.6",
+  "version": "1.35.7",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/a0652ad657fbb15def1fb665d5d3aa0e34f821a2/",
-  "notes": "Sync button shows Syncing… instead of going grey"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/2ed147460347a653b803219b5faf156417152d7e/",
+  "notes": "Group posting no longer takes over your browser"
 }
