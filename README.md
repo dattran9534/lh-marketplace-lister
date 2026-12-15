@@ -2,6 +2,19 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.1
+
+Tested on the PC (real extension, several pages at once) and on every iPhone Duo layout (folded, unfolded, sideways, light and dark, 150 cars). Fixes from that testing:
+
+- **Several things at once no longer undo each other.** The PC app page, phone imports, the posting line, dealer price checks and phone sync each saved the whole car list, so two saves at nearly the same moment could lose a change (a car's "posted" status, a new import, a price). Saves now take turns and only change what they touched.
+- **Import while another import runs:** the new links are lined up instead of ignored, the box clears right away for the next car, and links that fail are put back in the box.
+- **Same car imported twice at once** (PC and phone): one car, not two.
+- **Clicking Post twice** (or on the phone and the PC) no longer restarts a post that's halfway done. Cars already posted aren't lined up again, and a car deleted while waiting is skipped without using up a turn.
+- **Two cars lined up at the same moment** both stay in the posting line.
+- **Names with "&amp;"** (like the Golf R's "DCC &amp; Navigation") show and post as "&".
+- **PC:** the More menu closes after a choice or a click elsewhere.
+- **Phone, unfolded and turned sideways:** the filter tabs, sort button and the car's ✕ stay clear of the clock bubble.
+
 ## What's new in 1.35.0
 
 A calmer, simpler look on both the phone and the PC, closer to an Apple app.

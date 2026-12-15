@@ -274,7 +274,7 @@
     return out;
   }
   const statusOf = (it) => (it.f ? it.f.status : it.v && it.v.status === 'posted' ? 'Posted' : it.v && it.v.status === 'opened' ? 'Sent to Facebook' : 'Not posted');
-  const titleOf = (it) => (it.v ? `${it.v.fb.year} ${it.v.fb.make} ${it.v.fb.model}` : it.f.title);
+  const titleOf = (it) => LHShared.unent(it.v ? `${it.v.fb.year} ${it.v.fb.make} ${it.v.fb.model}` : it.f.title);
   const priceOf = (it) => (it.f && it.f.price ? it.f.price : it.v ? it.v.fb.price : '');
   const money = (n) => (n ? '$' + Number(n).toLocaleString('en-US') : 'No price');
   const pcOnline = () => S.pcSeen && Date.now() - S.pcSeen.getTime() < 3 * 60 * 1000;

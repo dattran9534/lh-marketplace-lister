@@ -311,10 +311,11 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-w
 .corner-status .sheet:not(.act) { padding-top: 96px; }
 .corner-status .sheet-card { max-height: calc(100dvh - 96px); }
 .corner-status #sheet .sheet-card { padding-top: 12px; }
+/* Every size: the filter row and search stop before the bubble. */
+.corner-status .filters { padding-right: 100px; }
 @media (max-width: 759px) {
   /* Folded (outer screen): the bubble reaches down about 160px. Keep the filter row clear of it,
      and put the sheet's close button on the left. */
-  .corner-status .filters { padding-right: 100px; }
   .corner-status .chip { font-size: 13px; padding: 7px 6px; }
   .corner-status .sheet .close { right: auto; left: 12px; }
   .corner-status .sheet-head { padding-right: 84px; }
@@ -323,6 +324,6 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-w
   /* Side panel runs full height: start its content below the bubble. */
   .corner-status #sheet { padding-top: 0; }
   .corner-status #sheet .sheet-card { max-height: none; padding-top: 96px; }
-  .corner-status #sheet .close { top: 96px; right: 16px; }
+  .corner-status #sheet .close { top: 100px; right: auto; left: 20px; }
   .corner-status #sheet .photos { margin-top: 44px; }
 }

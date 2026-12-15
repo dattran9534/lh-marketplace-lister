@@ -507,13 +507,16 @@
     return keep.filter(Boolean);
   }
 
+  // Clean HTML codes out of a name (cars imported before this fix still have "&amp;").
+  const ENT = { amp: '&', quot: '"', apos: "'", '#39': "'", lt: '<', gt: '>', nbsp: ' ' };
+  const unent = (s) => String(s == null ? '' : s).replace(/&(amp;)?(#x?[0-9a-f]+|[a-z]+|#39);/gi, (m, a, k) => (k[0] === '#' ? String.fromCodePoint(k[1] === 'x' || k[1] === 'X' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10)) : ENT[k.toLowerCase()] ?? m));
   function toFacebook(raw, settings, carfax) {
     const fb = {
       vin: (raw.vin || '').toUpperCase(),
       vehicleType: 'Car/Truck',
       year: raw.year || '',
       make: mapMake(raw.make),
-      model: modelLine(raw),
+      model: unent(modelLine(raw)),
       mileage: raw.mileage || '',
       price: raw.price || '',
       bodyStyle: mapBody(raw.bodyStyle, raw.model, raw.trim),
@@ -758,6 +761,24 @@
     };
   }
 
-  global.LHShared = { decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
+  // Change the saved car list safely: every page and the background take turns (a lock shared by
+  // all of them), and each change is made on the newest list, so two saves at once can't undo each other.
+  // fn(list) edits the list in place, returns a new list, or returns false to save nothing.
+  async function editListings(fn, by) {
+    const run = async () => {
+      const { listings = [] } = await chrome.storage.local.get('listings');
+      const r = await fn(listings);
+      if (r === false) return listings;
+      const out = Array.isArray(r) ? r : listings;
+      await chrome.storage.local.set(by ? { listings: out, listingsBy: by } : { listings: out });
+      return out;
+    };
+    const locks = typeof navigator !== 'undefined' && navigator.locks;
+    return locks ? locks.request('lh-listings', run) : run();
+  }
+  // Each car on its own: apply fn(car) to the cars with these ids.
+  const editCars = (ids, fn, by) => editListings((ls) => { let n = 0; ls.forEach((l) => { if (ids.includes(l.id) && fn(l) !== false) n++; }); return n ? ls : false; }, by);
+
+  global.LHShared = { unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
   if (typeof module !== 'undefined') module.exports = global.LHShared;
 })(typeof window !== 'undefined' ? window : globalThis);
