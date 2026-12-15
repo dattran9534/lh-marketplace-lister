@@ -241,6 +241,13 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-w
 .corner-status .sheet { padding-top: 96px; }
 .corner-status .sheet-card { max-height: calc(100dvh - 96px); }
 .corner-status #sheet .sheet-card { padding-top: 12px; }
+@media (max-width: 759px) {
+  /* Folded (outer screen): the clock/Wi-Fi bubble reaches down about 160px,
+     over the 4th count and the sheet's close button. Keep both clear of it. */
+  .corner-status .stats { padding-right: 100px; }
+  .corner-status .stats > * { min-width: 0; }
+  .corner-status .sheet .close { right: auto; left: 10px; }
+}
 @media (min-width: 760px) {
   /* Side panel runs full height: start its content below the bubble. */
   .corner-status #sheet { padding-top: 0; }
