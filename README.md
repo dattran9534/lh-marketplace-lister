@@ -2,6 +2,13 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.34.1
+
+- **Fixed: the posting form could reopen after a car posted.** Facebook shows your listings right after Publish; the app mistook that for "lost" and reopened the form. It now treats that page as done.
+- **New cars no longer hide as Sold.** A car you never posted was sometimes paired with an old sold listing with a similar name and price (like a past Prius), so it showed as Sold instead of Not posted. Fixed on the PC and phone.
+- **Imports show in the log** (started, finished, photos, AI or basic description, or why one failed).
+- **iPhone Duo:** the buttons and pop-up close buttons stay clear of the clock and Wi-Fi bubble in the top-right corner.
+
 ## What's new in 1.34.0
 
 - **Fresh imports get the finished AI description.** The description used to be written while the AI was also sorting photos, which used up the free Gemini per-minute allowance and quietly fell back to the basic version. Now it's written after the photos, retried once if the AI is busy, and any car still on the basic version is finished automatically within a few minutes, and before it's posted.

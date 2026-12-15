@@ -30,7 +30,23 @@
     // Double tap zoom is already off through touch-action in phone.css; quick repeated taps stay normal.
   }
 
+  // iPhone Duo (and similar): the clock and Wi-Fi sit in a bubble over the top-right corner
+  // instead of a status bar the page is told about. Detect it (no top safe area on a phone-size
+  // touch screen in full-screen mode) and keep that corner clear.
+  function cornerStatus() {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    const top = probe.offsetHeight;
+    probe.remove();
+    const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    const touch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
+    document.documentElement.classList.toggle('corner-status', touch && (standalone || /Duo/i.test(navigator.userAgent)) && top < 20);
+  }
+
   async function start() {
+    cornerStatus();
+    addEventListener('resize', cornerStatus);
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     lockZoom();
@@ -171,7 +187,9 @@
     const fb = S.fb.map((f, i) => ({ ...f, key: 'fb' + i }));
     const used = new Set();
     const out = S.vehicles.map((v) => {
-      const f = fb.filter((x) => !used.has(x.key) && fbMatches(v, x)).sort((a, b) => (RANK[a.status] ?? 3) - (RANK[b.status] ?? 3))[0] || null;
+      // A car the app never sent to Facebook isn't an old sold listing with a similar name and price.
+      const never = !v.postedAt && v.status !== 'posted' && v.status !== 'opened';
+      const f = fb.filter((x) => !used.has(x.key) && fbMatches(v, x) && !(x.status === 'Sold' && never)).sort((a, b) => (RANK[a.status] ?? 3) - (RANK[b.status] ?? 3))[0] || null;
       if (f) used.add(f.key);
       return { v, f, key: v.id };
     });
