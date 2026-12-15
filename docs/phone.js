@@ -371,7 +371,7 @@
     const statsSig = JSON.stringify(stats);
     if (statsSig !== lastStats) {
       lastStats = statsSig;
-      const n = { all: all.length, notposted: stats[1][1], Active: stats[0][1], Pending: stats[2][1], Sold: stats[3][1] };
+      const n = { all: all.length - stats[3][1], notposted: stats[1][1], Active: stats[0][1], Pending: stats[2][1], Sold: stats[3][1] };
       $$('#chips .chip').forEach((b) => { $('.n', b).textContent = n[b.dataset.f] || ''; });
     }
 
@@ -380,6 +380,7 @@
       const st = statusOf(it);
       if (S.filter === 'notposted' && (it.f || (it.v && it.v.status === 'posted'))) return false;
       if (['Active', 'Pending', 'Sold'].includes(S.filter) && st !== S.filter) return false;
+      if (S.filter === 'all' && st === 'Sold') return false; // sold cars only under Sold
       return !q || titleOf(it).toLowerCase().includes(q);
     }), S.sort);
     const grid = $('#grid');

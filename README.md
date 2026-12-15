@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.2
+
+- **Sold cars are hidden from "All"** on the phone and the PC dashboard. They're still under the **Sold** tab.
+- **Sold cars are out of the Vehicle editor list.** A car that sells while it's open in the editor closes there. Opening a sold car from the dashboard's Sold tab still works.
+
 ## What's new in 1.35.1
 
 Tested on the PC (real extension, several pages at once) and on every iPhone Duo layout (folded, unfolded, sideways, light and dark, 150 cars). Fixes from that testing:
