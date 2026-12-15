@@ -1,6 +1,6 @@
 {
-  "version": "1.34.0",
+  "version": "1.34.1",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/21f3fee59dece54e0181c4abc4a054f6f6529134/",
-  "notes": "Fresh imports get the finished AI description; phone app fits the iPhone Duo"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/42935210c716e5c5c37877c6183fc6aa43b797f2/",
+  "notes": "Fixes: posting form reopening, new cars showing as Sold; iPhone Duo corner"
 }
