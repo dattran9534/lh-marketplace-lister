@@ -1,6 +1,6 @@
 {
-  "version": "1.35.8",
+  "version": "1.35.9",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/c52bbe53c99cacd98f903687a680f58bc764a3f7/",
-  "notes": "Fixes group posting in the small window"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/50f2e83598a19a47bafbe840827d42c12a46c3bf/",
+  "notes": "Group posts confirmed; CARFAX reads again"
 }
