@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.9
+
+- **Group posts in the small window:** when Facebook's window doesn't close after Post (Edge stops drawing a window that's covered), the app now looks again to see which groups the post is in, instead of reporting "still posting after 3 minutes". The small window also no longer gets covered by your window right away.
+- **CARFAX:** CARFAX now shows a bot check ("Please enable JS and disable any ad blocker") to hidden tabs, so reports came back empty and the import said nothing. The app now reads the report in the small window when that happens, and every import says what happened with the CARFAX (read, no link yet, or couldn't be read).
+
 ## What's new in 1.35.8
 
 - **Fixed: "List in more places is not offered"** in the new small window. Facebook draws two ⋯ buttons per listing (one for wide windows, one for narrow ones) and the app clicked the hidden one. It now clicks the one on screen (and tries the other if needed), and the window is wide enough for Facebook's normal layout. Still doesn't take focus.
