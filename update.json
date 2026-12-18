@@ -1,6 +1,6 @@
 {
-  "version": "1.35.14",
+  "version": "1.35.15",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/6fd08f928885d53c3c706b11cc211a22125f4281/",
-  "notes": "Cleaner import area"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/2a458216409ec8c77df5d105cdd19d16e732f4ba/",
+  "notes": "Group counts agree; clickable count boxes"
 }
