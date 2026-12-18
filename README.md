@@ -2,6 +2,15 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.16
+
+- **Missed "posted" signal recovered.** If Facebook posts a car but the app never hears back (the 2016 HR-V on 12/15), the next sync now sees the new post, marks the car posted with the groups ticked on its form, closes the leftover posting tab and lets the next car go.
+- **No basic descriptions on fresh posts.** The AI gets 2½ minutes instead of 1 before giving up, and posting now waits for any description round already running instead of going ahead with the basic text.
+- **"Search your listings" no longer reads the previous result** (it showed the Kona when looking for the HR-V); it waits for results that match the car.
+- **Check groups is faster:** posts checked in the last 6 hours are skipped.
+- **Automatic group posts skip groups the car went to when posted.**
+- **Quieter sync:** a background sync that hiccups is retried by itself without a "Problem with sync: stuck" line, and gets a bit more time to load.
+
 ## What's new in 1.35.15
 
 - **Group counts agree everywhere.** The card ("In 8 groups") and the group picker now count a post's groups the same way: a check on Facebook made after the car was posted is what counts; before such a check, the groups ticked when posting are added. (The picker had added those even after Facebook showed fewer, so it said 20 while the card said 8.) Same on the phone.
