@@ -1,6 +1,6 @@
 {
-  "version": "1.35.10",
+  "version": "1.35.11",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/9045fac512a0da726562f5fcda56c95b9a0806e5/",
-  "notes": "No more cut-off descriptions"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/368e5fcf732bf2c61354e08ca1c07b611e8afa1b/",
+  "notes": "Warranty year from the CARFAX first date"
 }
