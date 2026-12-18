@@ -334,3 +334,7 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-w
 .g-row.posted input { accent-color: var(--muted); }
 .g-row span { flex: 1; min-width: 0; }
 .g-tag { flex: none; font-size: 13px; color: var(--ok); font-weight: 600; }
+
+.cert-row { display: flex; align-items: center; gap: 10px; flex-direction: row; font-size: 16px; color: var(--text); margin: 4px 0 10px; }
+.cert-row input { width: 22px; height: 22px; flex: none; accent-color: var(--fb); }
+.cert-row small { font-size: 12px; }

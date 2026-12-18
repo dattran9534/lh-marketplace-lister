@@ -608,7 +608,7 @@
     if (stockNow) msg('#photoMsg', "This is the dealer's generic catalog picture, not the actual car. Tap Add photos to use your own.");
     $('#dDescBox').hidden = !v;
     $('#dNotesBox').hidden = !v;
-    if (v && document.activeElement !== $('#dNotes') && $('#dNotes').dataset.key !== v.id) { $('#dNotes').value = (v.raw && v.raw.highlights) || ''; $('#dNotes').dataset.key = v.id; }
+    if (v && document.activeElement !== $('#dNotes') && $('#dNotes').dataset.key !== v.id) { $('#dNotes').value = (v.raw && v.raw.highlights) || ''; $('#dNotes').dataset.key = v.id; $('#dCertified').checked = !!(v.raw && v.raw.willCertify === true); }
     const liveNow = !!(f && f.status !== 'Sold');
     $('#dNotesGo').textContent = liveNow ? 'Save, rewrite and update on Facebook' : 'Save and rewrite description';
     $('#dDescFb').hidden = !(v && liveNow);
@@ -947,7 +947,7 @@
   }
   $('#addCarBtn').onclick = () => {
     addFiles = []; renderAddThumbs();
-    $('#addUrl').value = ''; $('#addNotes').value = ''; $('#addCarfax').value = ''; $('#addMsg').textContent = ''; $('#addGo').disabled = false;
+    $('#addUrl').value = ''; $('#addNotes').value = ''; $('#addCarfax').value = ''; $('#addCertified').checked = false; $('#addMsg').textContent = ''; $('#addGo').disabled = false;
     $('#addManual').hidden = true; $('#addUrlField').hidden = false; $('#addPhotosLbl').textContent = 'Add your photos (optional)'; $('#addManualToggle').textContent = 'Not on the website yet? Add it with the VIN';
     ['mVin', 'mYear', 'mMake', 'mModel', 'mTrim', 'mMiles', 'mPrice'].forEach((id) => { $('#' + id).value = ''; }); $('#mVinMsg').textContent = ''; manualDecoded = null;
     openS('addSheet');
@@ -1002,7 +1002,7 @@
         photos.push(path);
       }
       closeS('addSheet');
-      await request('import', { url: manual ? '' : url, manual, carfaxUrl, photos, onlyMine: !!manual || (photos.length > 0 && $('#onlyMine').checked), highlights: $('#addNotes').value.trim() }, manual ? `${manual.year} ${manual.make} ${manual.model} requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : photos.length ? `Import requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : 'Import requested');
+      await request('import', { url: manual ? '' : url, manual, carfaxUrl, photos, onlyMine: !!manual || (photos.length > 0 && $('#onlyMine').checked), highlights: $('#addNotes').value.trim(), willCertify: $('#addCertified').checked }, manual ? `${manual.year} ${manual.make} ${manual.model} requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : photos.length ? `Import requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : 'Import requested');
     } catch (e) {
       $('#addMsg').textContent = `Upload stopped: ${e.message}`;
       $('#addGo').disabled = false;
@@ -1032,6 +1032,7 @@
     if (!v) return;
     v.raw = v.raw || {};
     v.raw.highlights = $('#dNotes').value.trim();
+    v.raw.willCertify = $('#dCertified').checked;
     v.descBy = 'template'; // let the PC write it fresh with your notes
     await saveVehicle(v);
     const f = S.open && S.open.f;
@@ -1039,7 +1040,7 @@
     const carfaxUrl = $('#dCarfax').value.trim();
     if (carfaxUrl && !/^https?:\/\//i.test(carfaxUrl)) { alert("The CARFAX box needs a link (starting with https://)."); return; }
     $('#dCarfax').value = '';
-    await request('rewrite', { vehicleId: v.id, title: `${v.fb.year} ${v.fb.make} ${v.fb.model}`, pushFb: live, carfaxUrl }, `${carfaxUrl ? 'CARFAX and new description' : 'New description'} requested${live ? ' (Facebook too)' : ''}`);
+    await request('rewrite', { vehicleId: v.id, title: `${v.fb.year} ${v.fb.make} ${v.fb.model}`, pushFb: live, carfaxUrl, willCertify: $('#dCertified').checked }, `${carfaxUrl ? 'CARFAX and new description' : 'New description'} requested${live ? ' (Facebook too)' : ''}`);
   };
   $('#swAutoPost').onchange = (e) => setSwitch('autoPost', e.target.checked, e.target);
   $('#swAutoRenew').onchange = (e) => setSwitch('autoRenew', e.target.checked, e.target);

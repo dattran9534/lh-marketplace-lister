@@ -112,6 +112,7 @@
             <label class="field">CARFAX link (optional)
               <input id="dCarfax" type="url" inputmode="url" autocomplete="off" placeholder="Paste from CARFAX or your work app">
             </label>
+            <label class="check-row cert-row"><input type="checkbox" id="dCertified"> Honda Certified</label>
             <button id="dNotesGo" class="primary">Save and rewrite description</button>
           </div>
         </details>
@@ -162,6 +163,7 @@
       <label class="check-row" id="onlyMineRow" hidden><input id="onlyMine" type="checkbox" checked> Use only my photos (skip the dealer's)</label>
       <p class="muted small">If the dealer site only has the generic catalog picture, it's replaced by your photos automatically.</p>
       <p id="addMsg" class="muted small"></p>
+      <label class="check-row cert-row"><input type="checkbox" id="addCertified"> Honda Certified <small class="muted">(warranty 7 years from the CARFAX's first date)</small></label>
       <button id="addGo" class="primary big">Import</button>
     </div>
   </div>

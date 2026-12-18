@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.12
+
+- **Honda Certified checkbox** next to Import on the PC, in "Add a car" on the phone, and on each car (PC editor, and the phone's "Rewrite with AI" row). Ticked, the description says "Honda Certified Pre-Owned, with the Honda warranty up to YEAR!" (no "will be"), with YEAR 7 years from the first date on the CARFAX.
+- **Rewrite re-reads the CARFAX** when it wasn't read before (like the Passport's, which failed on import), so the warranty year and history are filled in.
+
 ## What's new in 1.35.11
 
 - **Warranty year:** always 7 years from the first date on the car's CARFAX. When the CARFAX couldn't be read, the line says "with the Honda warranty" without a year instead of guessing from the model year.

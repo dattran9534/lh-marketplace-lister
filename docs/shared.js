@@ -198,8 +198,8 @@
       if (m) { date = `${m[3]}-${m[1]}-${m[2]}`; if (!first || date < first) first = date; continue; }
       if (date && SALE.test(l) && (!best || date < best)) best = date;
     }
-    // The warranty starts at the first sale; if no sale is listed, the first date on the report.
-    return best || first || '';
+    // Dat's rule: the warranty runs 7 years from the first date on the CARFAX.
+    return first || best || '';
   }
 
   // Honda True Certified warranty line from the dealer's terms and the in-service date.
@@ -225,8 +225,15 @@
   // HondaTrue Certified (up to 6 years old, under 80,000 miles) gets certified after reconditioning.
   // Warranty: 7 years / 100,000 miles from the original in-service date (or the model year).
   function willCertifyInfo(raw, carfax) {
-    if (raw.certified || !raw.stockPhotos || !/honda/i.test(raw.make || '')) return null;
-    if (raw.willCertify === false) return null;
+    if (raw.certified || raw.willCertify === false) return null;
+    // You ticked "Honda Certified": it will be, whatever its photos or age.
+    if (raw.willCertify === true) {
+      const s = carfax && carfax.inServiceDate;
+      if (!s) return { until: '', now: true };
+      const u = new Date(s + 'T12:00:00').getFullYear() + 7;
+      return u > new Date().getFullYear() ? { until: String(u), now: true } : { until: '', now: true, expired: true };
+    }
+    if (!raw.stockPhotos || !/honda/i.test(raw.make || '')) return null;
     const year = Number(raw.year) || 0, now = new Date().getFullYear();
     if (!year || now - year > 6 || (raw.mileage && raw.mileage >= 80000)) return null;
     // 7 years from the first date on the CARFAX. Without it, no year is promised (the model year
@@ -431,7 +438,10 @@
     const lead = `Recently arrived! ${name}${withBits.length ? ' with ' + joinList(withBits) : ''}.`;
     const will = willCertifyInfo(raw, carfax);
     const cert = certifiedSentence(certifiedInfo(raw, carfax)) ||
-      (will ? (will.until ? `Will be reconditioned and Honda Certified Pre-Owned, with the Honda warranty up to ${will.until}!` : 'Will be reconditioned and Honda Certified Pre-Owned, with the Honda warranty!') : '');
+      (!will ? ''
+        // You ticked "Honda Certified": it is certified (no "will be").
+        : will.now ? (will.until ? `Honda Certified Pre-Owned, with the Honda warranty up to ${will.until}!` : 'Honda Certified Pre-Owned!')
+        : will.until ? `Will be reconditioned and Honda Certified Pre-Owned, with the Honda warranty up to ${will.until}!` : 'Will be reconditioned and Honda Certified Pre-Owned, with the Honda warranty!');
 
     // 2. History, only what CARFAX shows.
     const histBits = [oneOwner && 'One owner', cleanTitle && 'clean title', noAcc && 'no accidents reported', local && 'locally owned'].filter(Boolean);
