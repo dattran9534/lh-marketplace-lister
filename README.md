@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.14
+
+- **Cleaner import area:** one card with the link box and Import on the first row, Honda Certified and More options under it, and the extra boxes (things to mention, CARFAX link, add by VIN) opening full width underneath, with no gaps.
+
 ## What's new in 1.35.13
 
 - **Rewrite with AI reads the CARFAX again every time** (PC and phone), so the description uses the report's latest history and first date for the warranty year. If CARFAX can't be read, the last good copy is used and the log says why. The PC shows each step ("reading the CARFAX report…", "writing the description…").
