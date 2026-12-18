@@ -2,6 +2,12 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.11
+
+- **Warranty year:** always 7 years from the first date on the car's CARFAX. When the CARFAX couldn't be read, the line says "with the Honda warranty" without a year instead of guessing from the model year.
+- **No copied warranty lines:** the AI had copied the example post's "warranty up to 2031" onto cars it doesn't apply to. A certified/warranty sentence now only appears when the app's draft has one, and a wrong year is rejected.
+- **CARFAX "No window with id":** the hidden window the app reads in had just closed; it now opens a fresh one.
+
 ## What's new in 1.35.10
 
 - **Fixed: descriptions cut off mid-sentence** (like the Odyssey's "Clean title and locally"). The AI's thinking used up the room for its answer, and a cut-off answer was used as is. It now gets much more room, a cut-off answer is never used (it tries again), and the app checks that a description ends with a full sentence.
