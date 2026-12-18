@@ -1,6 +1,6 @@
 {
-  "version": "1.35.15",
+  "version": "1.35.16",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/2a458216409ec8c77df5d105cdd19d16e732f4ba/",
-  "notes": "Group counts agree; clickable count boxes"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/38015f7de53e39ce9330c2c81333b5b79ab6ae90/",
+  "notes": "Recovers missed posts, fuller AI descriptions, faster group check, quieter sync"
 }
