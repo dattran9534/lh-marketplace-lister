@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.15
+
+- **Group counts agree everywhere.** The card ("In 8 groups") and the group picker now count a post's groups the same way: a check on Facebook made after the car was posted is what counts; before such a check, the groups ticked when posting are added. (The picker had added those even after Facebook showed fewer, so it said 20 while the card said 8.) Same on the phone.
+- **Count boxes are clickable:** Active, Not posted, Sold (and Pending) open that tab; click again to go back to All. The clicks box opens Performance.
+
 ## What's new in 1.35.14
 
 - **Cleaner import area:** one card with the link box and Import on the first row, Honda Certified and More options under it, and the extra boxes (things to mention, CARFAX link, add by VIN) opening full width underneath, with no gaps.

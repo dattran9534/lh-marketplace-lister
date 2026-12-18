@@ -638,7 +638,7 @@
 
     // Which groups this post is in.
     const dg = $('#dGroups');
-    const gs = (f && f.groups) || [];
+    const gs = f ? postedGroups(fresh) : [];
     $('#dGroupsCell').hidden = !f || f.status === 'Sold';
     if (f && f.status !== 'Sold') {
       $('#dGroupsSum').textContent = gs.length ? `In ${gs.length}` : f.inGroups ? 'Yes' : 'None yet';
@@ -870,11 +870,8 @@
   // Groups a post is already in: what Facebook showed, what the app posted, and the groups ticked
   // on Facebook's form when the car was first posted.
   const gNorm = (x) => String(x || '').toLowerCase().replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-  function postedGroups(it) {
-    const out = [...((it.f && it.f.groups) || []), ...((it.v && it.v.groupsAtPost) || [])];
-    const seen = new Set();
-    return out.filter((n) => { const k = gNorm(n); if (!k || seen.has(k)) return false; seen.add(k); return true; });
-  }
+  // Same count as the PC: a Facebook check made after posting wins; before that, the groups ticked when posting are added.
+  const postedGroups = (it) => LHShared.groupsIn(it.f, it.v);
   async function openGroups(target) {
     $('#gMsg').textContent = 'Loading your groups…';
     openS('groupSheet');

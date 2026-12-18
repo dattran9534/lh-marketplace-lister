@@ -789,6 +789,17 @@
   // Each car on its own: apply fn(car) to the cars with these ids.
   const editCars = (ids, fn, by) => editListings((ls) => { let n = 0; ls.forEach((l) => { if (ids.includes(l.id) && fn(l) !== false) n++; }); return n ? ls : false; }, by);
 
-  global.LHShared = { unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
+  // The groups a post is in, counted the same way everywhere (card and group picker):
+  // a check on Facebook made after the car was posted is the truth; before that, add the
+  // groups ticked on Facebook's form when it was posted.
+  function groupsIn(f, l) {
+    const fb = (f && f.groups) || [];
+    const atPost = (l && l.groupsAtPost) || [];
+    const checkedAfterPost = f && f.groupsCheckedAt && (!l || !l.postedAt || f.groupsCheckedAt > l.postedAt);
+    const all = checkedAfterPost ? fb : [...fb, ...atPost];
+    const seen = new Set();
+    return all.filter((n) => { const k = String(n || '').toLowerCase().replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; });
+  }
+  global.LHShared = { groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
   if (typeof module !== 'undefined') module.exports = global.LHShared;
 })(typeof window !== 'undefined' ? window : globalThis);
