@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.10
+
+- **Fixed: descriptions cut off mid-sentence** (like the Odyssey's "Clean title and locally"). The AI's thinking used up the room for its answer, and a cut-off answer was used as is. It now gets much more room, a cut-off answer is never used (it tries again), and the app checks that a description ends with a full sentence.
+- **Import:** when the dealer page reloads while it's being read ("Frame with ID 0 was removed"), the app reads it once more instead of failing.
+
 ## What's new in 1.35.9
 
 - **Group posts in the small window:** when Facebook's window doesn't close after Post (Edge stops drawing a window that's covered), the app now looks again to see which groups the post is in, instead of reporting "still posting after 3 minutes". The small window also no longer gets covered by your window right away.
