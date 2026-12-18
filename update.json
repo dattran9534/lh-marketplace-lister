@@ -1,6 +1,6 @@
 {
-  "version": "1.35.13",
+  "version": "1.35.14",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/4157c3dc67cc7904cde8a0130fcbe93d708aa036/",
-  "notes": "Rewrite with AI re-reads the CARFAX"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/6fd08f928885d53c3c706b11cc211a22125f4281/",
+  "notes": "Cleaner import area"
 }
