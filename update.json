@@ -1,6 +1,6 @@
 {
-  "version": "1.35.17",
+  "version": "1.35.18",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/fc1799557d263d95a32affd8bc8cfd0623e53cf4/",
-  "notes": "Edit title, miles, price and other details on live posts"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/2b311f7380fdece7c2a570772c0d6834ed9fa040/",
+  "notes": "Cars that leave the dealer website get marked sold on Facebook"
 }
