@@ -2,6 +2,12 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.18
+
+- **Sold follows the dealer website.** Every hour from 8am to 8pm the app checks each live car's dealer page. A car missing on two checks in a row is marked sold on Facebook by itself. If it comes back on the website within two weeks, the post is marked available again.
+- Safe by design: if many cars vanish at once (website down or changed), nothing is marked and the log says so; a car you put back to available yourself is left alone; cars imported without a dealer link aren't touched.
+- Turn it off in Settings → Getting more views ("Mark cars sold on Facebook when they leave the dealer website").
+
 ## What's new in 1.35.17
 
 - **Edit a live post, not just its description.** In the Vehicle editor, "Update post on Facebook" (next to Listing details) puts the title, miles, price, colors, body style, condition, fuel, transmission, clean title and the description on the live post. The title on Facebook is Year Make Model, so change the title in the Model and trim box (shown as you type). On the card's ⋯ menu: "Edit title, details and description".
