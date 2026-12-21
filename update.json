@@ -1,6 +1,6 @@
 {
-  "version": "1.35.16",
+  "version": "1.35.17",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/38015f7de53e39ce9330c2c81333b5b79ab6ae90/",
-  "notes": "Recovers missed posts, fuller AI descriptions, faster group check, quieter sync"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/fc1799557d263d95a32affd8bc8cfd0623e53cf4/",
+  "notes": "Edit title, miles, price and other details on live posts"
 }
