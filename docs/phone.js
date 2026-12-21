@@ -521,7 +521,7 @@
   const STATUS_TXT = { queued: 'Waiting for PC', running: 'PC is working on it', done: 'Done', failed: 'Did not work' };
   function describeCmd(c) {
     const p = c.payload || {};
-    const what = c.kind === 'price' ? `Price ${money(p.newPrice)}` : c.kind === 'action' ? ({ sold: 'Mark sold', pending: 'Mark pending', available: 'Mark available', delete: 'Delete' }[p.action] || p.action) : c.kind === 'photos' ? 'Update photos on Facebook' : c.kind === 'post' ? 'Post to Facebook' : c.kind === 'import' ? 'Import car' : c.kind === 'sync' ? 'Sync with Facebook' : c.kind === 'renew' ? 'Renew listings' : c.kind === 'groups' ? 'List in groups' : c.kind === 'groupsAll' ? 'List all in groups' : c.kind === 'rewrite' ? (p.pushFb ? 'Rewrite description (and Facebook)' : 'Rewrite description') : c.kind === 'groupsCheck' ? 'Check groups' : c.kind === 'desc' ? 'Update description on Facebook' : c.kind === 'relist' ? 'Re-list fresh' : c.kind === 'heroTest' ? 'New first photo' : c.kind === 'dealerPhotos' ? 'Use dealer website photos' : c.kind;
+    const what = c.kind === 'price' ? `Price ${money(p.newPrice)}` : c.kind === 'action' ? ({ sold: 'Mark sold', pending: 'Mark pending', available: 'Mark available', delete: 'Delete' }[p.action] || p.action) : c.kind === 'photos' ? 'Update photos on Facebook' : c.kind === 'post' ? 'Post to Facebook' : c.kind === 'import' ? 'Import car' : c.kind === 'sync' ? 'Sync with Facebook' : c.kind === 'renew' ? 'Renew listings' : c.kind === 'groups' ? 'List in groups' : c.kind === 'groupsAll' ? 'List all in groups' : c.kind === 'rewrite' ? (p.pushFb ? 'Rewrite description (and Facebook)' : 'Rewrite description') : c.kind === 'groupsCheck' ? 'Check groups' : c.kind === 'desc' ? 'Update description on Facebook' : c.kind === 'details' ? 'Update post on Facebook' : c.kind === 'relist' ? 'Re-list fresh' : c.kind === 'heroTest' ? 'New first photo' : c.kind === 'dealerPhotos' ? 'Use dealer website photos' : c.kind;
     return `${what}${p.title ? ' · ' + p.title : ''}`;
   }
   function cmdRow(c) {
@@ -613,7 +613,7 @@
     $('#dNotesGo').textContent = liveNow ? 'Save, rewrite and update on Facebook' : 'Save and rewrite description';
     $('#dDescFb').hidden = !(v && liveNow);
     // Drafts can be edited here like on the PC; a live listing's price changes go through Facebook.
-    renderDetails(v, !!(v && !f && v.status !== 'posted'));
+    renderDetails(v, !!v, !!(v && f && f.status !== 'Sold'));
     if (v && document.activeElement !== $('#dDesc')) $('#dDesc').value = v.fb.description || '';
 
     // A slow post: one-tap fixes. A car gone from the dealer site: offer Mark sold.
@@ -800,16 +800,18 @@
         if (type === 'number') el.inputMode = 'numeric';
       }
       el.dataset.f = k;
-      el.oninput = el.onchange = () => (detailsDirty = true);
+      el.oninput = el.onchange = () => { detailsDirty = true; showFbTitle(); };
       l.appendChild(el);
       g.appendChild(l);
     });
     $('#dDetails [data-f="cleanTitle"]').onchange = () => (detailsDirty = true);
   }
-  function renderDetails(v, show) {
+  function renderDetails(v, show, live) {
     $('#dDetails').hidden = !show;
     if (!show) return;
     buildDetails();
+    $('#dDetailsFb').hidden = !live;
+    $('#dDetailsSave').textContent = live ? 'Save in the app only' : 'Save details';
     if (detailsKey === v.id && detailsDirty) return; // don't overwrite while you're typing
     detailsKey = v.id; detailsDirty = false;
     $$('#dDetails [data-f]').forEach((el) => {
@@ -818,10 +820,18 @@
       else if (el.tagName === 'SELECT' && val && ![...el.options].some((o) => o.value === String(val))) { el.appendChild(new Option(val, val)); el.value = val; }
       else el.value = val == null ? '' : val;
     });
+    showFbTitle();
   }
-  async function saveDetails() {
+  // The title Facebook builds from Year, Make and Model.
+  function showFbTitle() {
+    const val = (k) => { const el = $(`#dDetails [data-f="${k}"]`); return el ? String(el.value).trim() : ''; };
+    $('#dFbTitle').textContent = `Title on Facebook: ${[val('year'), val('make'), val('model')].filter(Boolean).join(' ')}`;
+  }
+  async function saveDetails(e, toFb) {
     const v = S.open && S.open.v;
     if (!v) return;
+    const f = S.open.f;
+    if (toFb && !confirm('Put these details (title, miles, price, colors…) and the description on the live Facebook post?')) return;
     const btn = $('#dDetailsSave');
     btn.disabled = true;
     try {
@@ -831,9 +841,11 @@
         else if (['year', 'mileage', 'price'].includes(k)) v.fb[k] = Number(String(el.value).replace(/[^\d]/g, '')) || '';
         else v.fb[k] = el.value;
       });
+      if (f && f.id) v.fbId = f.id; // stays paired with its post after a title change
       await saveVehicle(v);
       detailsDirty = false;
-      toast('Details saved. The PC uses them when it posts.');
+      if (toFb && f) await request('details', { vehicleId: v.id, title: f.title, price: f.price, fbId: f.id || '' }, 'Post update requested');
+      else toast(f ? 'Saved in the app. Tap "Save and update on Facebook" to change the live post.' : 'Details saved. The PC uses them when it posts.');
       render();
     } catch (e) {
       toast(e.message);
@@ -1015,7 +1027,8 @@
   $('#dPriceCancel').onclick = () => { $('#dPriceEdit').hidden = true; $('#dPriceBtn').hidden = false; };
   $('#dPriceSave').onclick = savePrice;
   $('#dDescSave').onclick = saveDesc;
-  $('#dDetailsSave').onclick = saveDetails;
+  $('#dDetailsSave').onclick = (e) => saveDetails(e, false);
+  $('#dDetailsFb').onclick = (e) => saveDetails(e, true);
   $('#dDescFb').onclick = async () => {
     const { v, f } = S.open || {};
     if (!v || !f) return;

@@ -591,6 +591,8 @@
   const GENERIC = new Set(['base', 'sedan', 'coupe', 'hatchback', 'hatch', 'wagon', 'suv', 'van', 'minivan', 'truck', 'crew', 'cab', 'crewcab', '4d', '2d', '4dr', '2dr', 'car', 'awd', 'fwd', 'rwd', '2wd', '4wd', '4x4', 'cvt', 'automatic', 'manual', 'sport', 'utility', 'w', 'with', 'and', 'the']);
   const words = (s) => String(s || '').toLowerCase().replace(/(\w)-(\w)/g, '$1$2').split(/[^a-z0-9]+/).filter((w) => w && !GENERIC.has(w));
   function sameCar(l, f) {
+    // Paired before by Facebook id: still the same post after you change its title.
+    if (l && l.fbId && f && f.id && String(l.fbId) === String(f.id)) return true;
     const fb = (l && l.fb) || {};
     const title = String((f && f.title) || '');
     if (!fb.year || !title.startsWith(String(fb.year))) return false;
@@ -792,6 +794,20 @@
   // The groups a post is in, counted the same way everywhere (card and group picker):
   // a check on Facebook made after the car was posted is the truth; before that, add the
   // groups ticked on Facebook's form when it was posted.
+  // What to change on a live Facebook post so it matches the car in the app. Year and Make only
+  // when they differ from the live title (changing them can clear Facebook's Model box).
+  function detailsFor(l, f, { description = true } = {}) {
+    const fb = (l && l.fb) || {};
+    const title = String((f && f.title) || '').toLowerCase();
+    const fields = {};
+    const head = `${fb.year} ${fb.make}`.toLowerCase();
+    if (fb.year && fb.make && !title.startsWith(head)) { fields.year = fb.year; fields.make = fb.make; }
+    ['model', 'mileage', 'price', 'bodyStyle', 'exteriorColor', 'interiorColor', 'condition', 'fuelType', 'transmission'].forEach((k) => { if (fb[k] !== '' && fb[k] != null) fields[k] = fb[k]; });
+    if (fb.cleanTitle != null) fields.cleanTitle = !!fb.cleanTitle;
+    if (description && fb.description) fields.description = fb.description;
+    return { fields, newTitle: `${fb.year} ${fb.make} ${fb.model}`.replace(/\s+/g, ' ').trim() };
+  }
+
   function groupsIn(f, l) {
     const fb = (f && f.groups) || [];
     const atPost = (l && l.groupsAtPost) || [];
@@ -800,6 +816,6 @@
     const seen = new Set();
     return all.filter((n) => { const k = String(n || '').toLowerCase().replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; });
   }
-  global.LHShared = { groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
+  global.LHShared = { detailsFor, groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
   if (typeof module !== 'undefined') module.exports = global.LHShared;
 })(typeof window !== 'undefined' ? window : globalThis);

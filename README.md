@@ -2,6 +2,13 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.17
+
+- **Edit a live post, not just its description.** In the Vehicle editor, "Update post on Facebook" (next to Listing details) puts the title, miles, price, colors, body style, condition, fuel, transmission, clean title and the description on the live post. The title on Facebook is Year Make Model, so change the title in the Model and trim box (shown as you type). On the card's ⋯ menu: "Edit title, details and description".
+- **On the phone:** Listing details now opens for live posts too, with "Save and update on Facebook".
+- Only the fields Facebook offers are changed; a choice Facebook doesn't have (say a color) is skipped and named, and if the title, miles, price or description can't be typed nothing is saved.
+- A car stays paired with its post after you change its title.
+
 ## What's new in 1.35.16
 
 - **Missed "posted" signal recovered.** If Facebook posts a car but the app never hears back (the 2016 HR-V on 12/15), the next sync now sees the new post, marks the car posted with the groups ticked on its form, closes the leftover posting tab and lets the next car go.
