@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.32
+
+- Green "done" messages (Updated to version..., Imported..., Posted...) go away by themselves after about 8 seconds, and "Updated to version" no longer comes back when the page reloads. Problems stay until something replaces them.
+
 ## What's new in 1.35.31
 
 - **Different cars aren't called duplicates.** A Civic Sedan Sport was taken for a live Civic Hatchback Sport, because body style and "Sport" were ignored when matching. Body style and trim now count, and a live post that belongs to another car in the app (its own VIN) is never a duplicate, even with the same name. Posting the same car twice still asks first.
