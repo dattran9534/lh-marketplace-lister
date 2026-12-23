@@ -641,6 +641,36 @@
     return !pa || !pb || Math.abs(pa - pb) < 3000;
   }
 
+  // Which car each live Facebook post belongs to: one car per post, so two cars with the same name
+  // ("2024 Honda Civic Hatchback Sport" twice) are never mixed up. Returns Map(car id -> index in fb).
+  function livePairs(cars, fb) {
+    const out = new Map();
+    const ids = new Set((fb || []).map((f) => f.id && String(f.id)).filter(Boolean));
+    const opts = [];
+    (fb || []).forEach((f, i) => {
+      if ((f.status || 'Active') === 'Sold') return;
+      (cars || []).forEach((l) => {
+        if (!sameCar(l, f)) return;
+        const mine = l.fbId && f.id && String(l.fbId) === String(f.id);
+        if (!mine && l.fbId && ids.has(String(l.fbId))) return; // this car has its own post
+        const at = l.postedAt || l.sentAt || 0;
+        const score = (mine ? 100 : 0) + (f.created && at && Math.abs(f.created - at) < 2 * 3600000 ? 8 : 0)
+          + (Number(l.fb.price) && Number(l.fb.price) === Number(f.price) ? 4 : 0) + (l.status === 'posted' ? 2 : 0) - (l.autoSoldAt ? 1 : 0)
+          + (at || l.createdAt || 0) / 1e14;
+        opts.push({ id: l.id, i, score });
+      });
+    });
+    const used = new Set();
+    opts.sort((a, b) => b.score - a.score).forEach((o) => { if (out.has(o.id) || used.has(o.i)) return; out.set(o.id, o.i); used.add(o.i); });
+    return out;
+  }
+  // A car that was just posted shows as live right away; the next sync brings its Facebook details.
+  function justPosted(l) {
+    if (!l || l.status !== 'posted' || !l.postedAt || Date.now() - l.postedAt > 3600000) return null;
+    const d = new Date(l.postedAt);
+    return { title: `${l.fb.year} ${l.fb.make} ${l.fb.model}`.replace(/\s+/g, ' ').trim(), price: l.fb.price, status: 'Active', clicks: 0, created: l.postedAt, listedOn: `${d.getMonth() + 1}/${d.getDate()}`, justPosted: true };
+  }
+
   const fbKey = (f) => `${f.title}|${f.listedOn}`;
 
   // Your best Facebook posts by clicks per day, whose text we know (read from
@@ -848,6 +878,6 @@
     const seen = new Set();
     return all.filter((n) => { const k = String(n || '').toLowerCase().replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; });
   }
-  global.LHShared = { KEY_FEATURES, carName, featuresLeftOut, extraFeature, detailsFor, groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
+  global.LHShared = { livePairs, justPosted, KEY_FEATURES, carName, featuresLeftOut, extraFeature, detailsFor, groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
   if (typeof module !== 'undefined') module.exports = global.LHShared;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -272,11 +272,13 @@
   function items() {
     const fb = S.fb.map((f, i) => ({ ...f, key: 'fb' + i }));
     const used = new Set();
+    const own = LHShared.livePairs(S.vehicles, S.fb);
     const out = S.vehicles.map((v) => {
       // A car the app never sent to Facebook isn't an old sold listing with a similar name and price.
       const never = !v.postedAt && v.status !== 'posted' && v.status !== 'opened';
-      const f = fb.filter((x) => !used.has(x.key) && fbMatches(v, x) && !(x.status === 'Sold' && never)).sort((a, b) => (RANK[a.status] ?? 3) - (RANK[b.status] ?? 3))[0] || null;
-      if (f) used.add(f.key);
+      let f = fb.filter((x) => !used.has(x.key) && (x.status === 'Sold' ? fbMatches(v, x) : own.has(v.id) && x.key === 'fb' + own.get(v.id)) && !(x.status === 'Sold' && never)).sort((a, b) => (RANK[a.status] ?? 3) - (RANK[b.status] ?? 3))[0] || null;
+      if (!f || f.status === 'Sold') f = LHShared.justPosted(v) || f;
+      if (f && f.key) used.add(f.key);
       return { v, f, key: v.id };
     });
     fb.filter((f) => !used.has(f.key)).forEach((f) => out.push({ v: null, f, key: 'fb:' + f.title + '|' + f.listedOn }));

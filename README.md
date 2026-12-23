@@ -2,6 +2,15 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.25
+
+- **Posted banner fixed** (the car's name was squeezed into the green check mark), and it shows only after the loading bar is full.
+- **The loading bar is real while posting:** form, photos, groups, publishing, as the posting tab reports them.
+- **The car's card shows as Active the moment it's posted** (PC and phone), marked "Just posted" until the next sync brings its Facebook details. That sync now starts 30 seconds after posting instead of 90.
+- **Two cars with the same name are never mixed up.** Each live post belongs to one car. On 12/22 an older 2024 Civic Hatchback Sport that had left the website got the live one marked sold. A car is also not marked sold while another with the same name is still on the website, and old "missing" marks don't count as one of the two checks in a row.
+- **Signed out of Facebook:** the login page comes to the front once, not at every sync. **One sync at a time**, also when several start together.
+- **Faster writing:** the second AI model is asked after 5 seconds instead of 12.
+
 ## What's new in 1.35.24
 
 - **History first, then features, on every car.** The AI used to open with a feature ("AWD gives you grip in the snow") before the owner and title history. The order is now fixed: history, certified warranty (if any), your notes and condition, then all features. A description that mixes it up is sent back to be fixed.
