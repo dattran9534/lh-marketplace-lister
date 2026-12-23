@@ -1,6 +1,6 @@
 {
-  "version": "1.35.27",
+  "version": "1.35.28",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/29e52f4a9ba8f41b34186c8f6f2f4ef9e8590007/",
-  "notes": "Tells you right away when a car is already posted"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/fb487f613ab219b300affb0fd45122bbf89e1c14/",
+  "notes": "Auto renew tells you which cars it renewed"
 }
