@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.20
+
+- **Always 20 photos when the car has them.** One of each part first, then the best of the rest; extra steering wheel close-ups go in only when nothing else is left.
+- **Faster "Rewrite with AI".** The AI uses its quick mode; if the best model hasn't answered in 12 seconds the next one is asked too and the first answer wins (a frozen model used to end in "signal timed out" after 2½ minutes). The CARFAX and the trim lookup run together, and a CARFAX read in the last 24 hours is reused (still read again if it failed or lacks the warranty date). The log shows how long each part took.
+
 ## What's new in 1.35.19
 
 - **Features are checked before they're named.** The dealer page's "Equipped with features you'll love" box says "Leatherette Seats", "Parking Assist System" and has an "Audio & Navigation" heading, which the app read as leather seats, parking sensors and navigation. Now the dealer's own Key Features list is what counts, and the AI looks up the exact trim on the web; anything not confirmed is left out (the log says what). An AI description that names a feature the car's facts don't have is rejected and rewritten.
