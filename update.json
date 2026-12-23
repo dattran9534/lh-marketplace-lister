@@ -1,6 +1,6 @@
 {
-  "version": "1.35.18",
+  "version": "1.35.19",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/2b311f7380fdece7c2a570772c0d6834ed9fa040/",
-  "notes": "Cars that leave the dealer website get marked sold on Facebook"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/91393f40715dc49c9bbcf7152df579303887f199/",
+  "notes": "Correct features for each trim; smarter photo picks"
 }
