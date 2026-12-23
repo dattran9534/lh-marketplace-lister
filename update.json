@@ -1,6 +1,6 @@
 {
-  "version": "1.35.29",
+  "version": "1.35.30",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/69d2da2c3609804398d6da8ab472ab4cd3d0e339/",
-  "notes": "Cleaner duplicate and auto renew notices"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/7667d1c782d835841dbf5bfe554937acb3311cc1/",
+  "notes": "Photos are labeled and picked correctly"
 }
