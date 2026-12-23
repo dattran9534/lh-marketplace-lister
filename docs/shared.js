@@ -620,14 +620,19 @@
   // Is this Facebook listing the same car? Year and make must match, and the model/trim words
   // must agree: "Accord Hybrid Base" is NOT "Accord Sedan LX" (each has a word the other lacks).
   // A shorter title is OK ("2022 Honda HR-V" for an "HR-V EX-L") when the price is close too.
-  const GENERIC = new Set(['base', 'sedan', 'coupe', 'hatchback', 'hatch', 'wagon', 'suv', 'van', 'minivan', 'truck', 'crew', 'cab', 'crewcab', '4d', '2d', '4dr', '2dr', 'car', 'awd', 'fwd', 'rwd', '2wd', '4wd', '4x4', 'cvt', 'automatic', 'manual', 'sport', 'utility', 'w', 'with', 'and', 'the']);
-  const words = (s) => String(s || '').toLowerCase().replace(/(\w)-(\w)/g, '$1$2').split(/[^a-z0-9]+/).filter((w) => w && !GENERIC.has(w));
+  const GENERIC = new Set(['base', 'sedan', 'coupe', 'hatchback', 'hatch', 'wagon', 'suv', 'van', 'minivan', 'truck', 'crew', 'cab', 'crewcab', '4d', '2d', '4dr', '2dr', 'car', 'awd', 'fwd', 'rwd', '2wd', '4wd', '4x4', 'cvt', 'automatic', 'manual', 'utility', 'w', 'with', 'and', 'the']);
+  // Sedan, hatchback, coupe...: a Civic Sedan is never a Civic Hatchback. (Facebook's own titles can
+  // name two, "Hatchback Sedan 4D", so they only clash when none agree.)
+  const bodies = (s) => new Set((String(s || '').toLowerCase().match(/\b(sedan|coupe|hatchback|hatch|wagon|convertible)\b/g) || []).map((x) => (x === 'hatch' ? 'hatchback' : x)));
+  const words = (s) => String(s || '').toLowerCase().replace(/sport utility/g, ' ').replace(/(\w)-(\w)/g, '$1$2').split(/[^a-z0-9]+/).filter((w) => w && !GENERIC.has(w));
   function sameCar(l, f) {
     // Paired before by Facebook id: still the same post after you change its title.
     if (l && l.fbId && f && f.id && String(l.fbId) === String(f.id)) return true;
     const fb = (l && l.fb) || {};
     const title = String((f && f.title) || '');
     if (!fb.year || !title.startsWith(String(fb.year))) return false;
+    const bl = bodies(fb.model).size ? bodies(fb.model) : bodies(fb.bodyStyle), bf = bodies(title);
+    if (bl.size && bf.size && ![...bl].some((x) => bf.has(x))) return false;
     const make = words(fb.make);
     let t = words(title.slice(String(fb.year).length));
     if (!make.length || !make.every((w) => t.includes(w))) return false;
@@ -680,6 +685,13 @@
     if (l.status === 'opened') return `${name}${price} is already in the app and was sent to Facebook.`;
     return `${name}${price} is already in the app, not posted yet.`;
   }
+  // The live post of this very car, or a live post that could be it and belongs to no other car in the
+  // app. Another car's post (its own VIN) is never "the same car", even with the same name.
+  function livePostOf(l, cars, fb) {
+    const pairs = livePairs((cars || []).some((x) => x.id === l.id) ? cars : [...(cars || []), l], fb);
+    return pairs.has(l.id) ? fb[pairs.get(l.id)] : null;
+  }
+  const carOfPost = (f, cars, fb) => { const i = (fb || []).indexOf(f); const hit = [...livePairs(cars, fb)].find(([, k]) => k === i); return hit ? cars.find((l) => l.id === hit[0]) : null; };
   // A car that was just posted shows as live right away; the next sync brings its Facebook details.
   function justPosted(l) {
     if (!l || l.status !== 'posted' || !l.postedAt || Date.now() - l.postedAt > 3600000) return null;
@@ -894,6 +906,6 @@
     const seen = new Set();
     return all.filter((n) => { const k = String(n || '').toLowerCase().replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; });
   }
-  global.LHShared = { vinInUrl, alreadyHave, livePairs, justPosted, KEY_FEATURES, carName, featuresLeftOut, extraFeature, detailsFor, groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
+  global.LHShared = { livePostOf, carOfPost, vinInUrl, alreadyHave, livePairs, justPosted, KEY_FEATURES, carName, featuresLeftOut, extraFeature, detailsFor, groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
   if (typeof module !== 'undefined') module.exports = global.LHShared;
 })(typeof window !== 'undefined' ? window : globalThis);
