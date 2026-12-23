@@ -1,6 +1,6 @@
 {
-  "version": "1.35.24",
+  "version": "1.35.25",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/838247f8337d2f0fc18601ea4217aa62c9bdc8c8/",
-  "notes": "Descriptions: history first, then features"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/e53c27cd3105bab84d375c2e7029b877925c7d9d/",
+  "notes": "Posted banner and loading bar fixed; same-name cars no longer mixed up"
 }
