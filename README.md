@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.21
+
+- **Certified cars: warranty right after the history.** The order is now history, Honda Certified / warranty, your notes, then the features. An AI description with the warranty after the features is sent back to be fixed.
+
 ## What's new in 1.35.20
 
 - **Always 20 photos when the car has them.** One of each part first, then the best of the rest; extra steering wheel close-ups go in only when nothing else is left.

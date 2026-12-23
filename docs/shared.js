@@ -509,7 +509,7 @@
     if (!(m && m.level)) close = '';
     close = close.replace(/^(\w)/, (c) => c.toUpperCase());
 
-    // The warranty line is the strongest finish; the "harder to find" line closes the rest.
+    // Dat's order: history, then the certified / warranty line, then notes, and the features last.
     // Your own notes from the import box ("new timing belt done, no smoke, no pets").
     // Notes the CARFAX line already says ("one owner", "no accidents") aren't repeated.
     const said = lc(history);
@@ -517,7 +517,7 @@
     // One sentence, not a list of fragments: "Plus new tires, timing belt done, no smoke and no pets."
     const low = hl.map((h) => h.charAt(0).toLowerCase() + h.slice(1));
     const hlLine = !hl.length ? '' : hl.length === 1 && hl[0].split(/\s+/).length >= 4 ? cap(hl[0]) + '.' : `Plus ${joinList(low)}.`;
-    return [s.opening, [lead, history, hlLine, care, featLine, cert, cert ? '' : close].filter(Boolean).join(' ')].filter(Boolean).join('\n');
+    return [s.opening, [lead, history, cert, hlLine, care, featLine, cert ? '' : close].filter(Boolean).join(' ')].filter(Boolean).join('\n');
   }
 
   // "new timing belt done, no smoke\nno pets" -> ['New timing belt done', 'No smoke', 'No pets']
