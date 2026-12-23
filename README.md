@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.33
+
+- **Update photos + description together** on a live post: a button at the top of the Vehicle editor, in the card's ⋯ menu, and under More on the phone. Both go in with one save on Facebook; price and title stay the same. If either part fails, nothing is saved.
+
 ## What's new in 1.35.32
 
 - Green "done" messages (Updated to version..., Imported..., Posted...) go away by themselves after about 8 seconds, and "Updated to version" no longer comes back when the page reloads. Problems stay until something replaces them.

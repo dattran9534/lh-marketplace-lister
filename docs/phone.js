@@ -527,7 +527,7 @@
   const STATUS_TXT = { queued: 'Waiting for PC', running: 'PC is working on it', done: 'Done', failed: 'Did not work' };
   function describeCmd(c) {
     const p = c.payload || {};
-    const what = c.kind === 'price' ? `Price ${money(p.newPrice)}` : c.kind === 'action' ? ({ sold: 'Mark sold', pending: 'Mark pending', available: 'Mark available', delete: 'Delete' }[p.action] || p.action) : c.kind === 'photos' ? 'Update photos on Facebook' : c.kind === 'post' ? 'Post to Facebook' : c.kind === 'import' ? 'Import car' : c.kind === 'sync' ? 'Sync with Facebook' : c.kind === 'renew' ? 'Renew listings' : c.kind === 'groups' ? 'List in groups' : c.kind === 'groupsAll' ? 'List all in groups' : c.kind === 'rewrite' ? (p.pushFb ? 'Rewrite description (and Facebook)' : 'Rewrite description') : c.kind === 'groupsCheck' ? 'Check groups' : c.kind === 'desc' ? 'Update description on Facebook' : c.kind === 'details' ? 'Update post on Facebook' : c.kind === 'relist' ? 'Re-list fresh' : c.kind === 'heroTest' ? 'New first photo' : c.kind === 'dealerPhotos' ? 'Use dealer website photos' : c.kind;
+    const what = c.kind === 'price' ? `Price ${money(p.newPrice)}` : c.kind === 'action' ? ({ sold: 'Mark sold', pending: 'Mark pending', available: 'Mark available', delete: 'Delete' }[p.action] || p.action) : c.kind === 'photos' ? 'Update photos on Facebook' : c.kind === 'photosDesc' ? 'Update photos and description' : c.kind === 'post' ? 'Post to Facebook' : c.kind === 'import' ? 'Import car' : c.kind === 'sync' ? 'Sync with Facebook' : c.kind === 'renew' ? 'Renew listings' : c.kind === 'groups' ? 'List in groups' : c.kind === 'groupsAll' ? 'List all in groups' : c.kind === 'rewrite' ? (p.pushFb ? 'Rewrite description (and Facebook)' : 'Rewrite description') : c.kind === 'groupsCheck' ? 'Check groups' : c.kind === 'desc' ? 'Update description on Facebook' : c.kind === 'details' ? 'Update post on Facebook' : c.kind === 'relist' ? 'Re-list fresh' : c.kind === 'heroTest' ? 'New first photo' : c.kind === 'dealerPhotos' ? 'Use dealer website photos' : c.kind;
     return `${what}${p.title ? ' · ' + p.title : ''}`;
   }
   function cmdRow(c) {
@@ -681,7 +681,16 @@
     if (f && f.status === 'Pending') more.push(['Mark available', () => request('action', { ...base, action: 'available' }, 'Mark available requested')]);
     if (f && f.status === 'Active') more.push(['Mark pending', () => request('action', { ...base, action: 'pending' }, 'Mark pending requested')]);
     if (v) more.push(['Edit photos', openPhotoEditor], ['Add photos', () => $('#addPhotos').click()]);
-    if (v && f && f.status !== 'Sold') more.push(['Update photos on Facebook', () => {
+    if (v && f && f.status !== 'Sold') more.push(['Update photos + description', async () => {
+      const n = (v.images || []).filter((i) => i.on).slice(0, 20).length;
+      if (!n) return toast('Show at least one photo first (Edit photos).');
+      const text = $('#dDesc').value.trim();
+      if (!text) return toast('Write a description first.');
+      if (!confirm(`Update the live Facebook post with the ${n} photo${n === 1 ? '' : 's'} and the description shown here? Price and title stay the same.`)) return;
+      if (text !== (v.fb.description || '').trim()) { v.fb.description = text; v.descBy = 'edited'; await saveVehicle(v); }
+      await request('photosDesc', { ...base, fbId: f.id || '' }, 'Photo and description update requested');
+    }]);
+    if (v && f && f.status !== 'Sold') more.push(['Update photos only', () => {
       const n = (v.images || []).filter((i) => i.on).slice(0, 20).length;
       if (!n) return toast('Show at least one photo first (Edit photos).');
       if (confirm(`Replace the photos on Facebook with the ${n} photo${n === 1 ? '' : 's'} shown here?`)) request('photos', { ...base, fbId: f.id || '' }, 'Photo update requested');
