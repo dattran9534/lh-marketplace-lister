@@ -2,6 +2,13 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.27
+
+- **Duplicates are caught before importing.** The VIN in the link is checked first, so a car you already have is named right away ("Already posted: ... is live on Facebook since 12/18"), with Open it and Update it buttons. Links without a VIN are checked as soon as the dealer page is read, before photos, CARFAX and AI. With several links, the new cars import and the ones you have are skipped. Same on the phone.
+- **Updating a car keeps its history** (posted date, Facebook post, groups, price changes). It used to be erased.
+- **"The AI was busy" counts only the cars just imported,** not older ones.
+- Syncs left waiting for a sign-in are cleared after 15 minutes.
+
 ## What's new in 1.35.26
 
 - **Signed out of Facebook while you're away:** background syncs no longer pop up the sign-in page with nobody there. It opens once, when the PC is used again (in person or by remote desktop).

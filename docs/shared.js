@@ -664,6 +664,22 @@
     opts.sort((a, b) => b.score - a.score).forEach((o) => { if (out.has(o.id) || used.has(o.i)) return; out.set(o.id, o.i); used.add(o.i); });
     return out;
   }
+  // The VIN in a dealer link (/viewdetails/used/<VIN>/2024-honda-civic), so a car you already have is
+  // spotted before anything is opened.
+  function vinInUrl(u) {
+    const m = String(u || '').split(/[?#]/)[0].split('/').find((x) => /^[A-HJ-NPR-Z0-9]{17}$/i.test(x) && /\d/.test(x));
+    return m ? m.toUpperCase() : '';
+  }
+  // What to say about a car you already have. f = its Facebook post, if any.
+  function alreadyHave(l, f) {
+    const name = `${l.fb.year} ${l.fb.make} ${l.fb.model}`.replace(/\s+/g, ' ').trim();
+    const price = Number((f && f.price) || l.fb.price) ? ` ($${Number((f && f.price) || l.fb.price).toLocaleString('en-US')})` : '';
+    if (f && f.status !== 'Sold') return `Already posted: ${name}${price} is live on Facebook${f.listedOn ? ` since ${f.listedOn}` : ''}.`;
+    if (f) return `You already have ${name}${price}. Its Facebook post is marked sold.`;
+    if (l.status === 'posted') return `Already posted: ${name}${price}.`;
+    if (l.status === 'opened') return `${name}${price} is already in the app and was sent to Facebook.`;
+    return `${name}${price} is already in the app, not posted yet.`;
+  }
   // A car that was just posted shows as live right away; the next sync brings its Facebook details.
   function justPosted(l) {
     if (!l || l.status !== 'posted' || !l.postedAt || Date.now() - l.postedAt > 3600000) return null;
@@ -878,6 +894,6 @@
     const seen = new Set();
     return all.filter((n) => { const k = String(n || '').toLowerCase().replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; });
   }
-  global.LHShared = { livePairs, justPosted, KEY_FEATURES, carName, featuresLeftOut, extraFeature, detailsFor, groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
+  global.LHShared = { vinInUrl, alreadyHave, livePairs, justPosted, KEY_FEATURES, carName, featuresLeftOut, extraFeature, detailsFor, groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
   if (typeof module !== 'undefined') module.exports = global.LHShared;
 })(typeof window !== 'undefined' ? window : globalThis);

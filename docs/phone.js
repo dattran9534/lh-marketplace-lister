@@ -273,10 +273,12 @@
     const fb = S.fb.map((f, i) => ({ ...f, key: 'fb' + i }));
     const used = new Set();
     const own = LHShared.livePairs(S.vehicles, S.fb);
+    const theirs = new Map(S.vehicles.filter((v) => v.fbId).map((v) => [String(v.fbId), v.id]));
+    const notOthers = (v, f) => !f.id || !theirs.has(String(f.id)) || theirs.get(String(f.id)) === v.id;
     const out = S.vehicles.map((v) => {
       // A car the app never sent to Facebook isn't an old sold listing with a similar name and price.
       const never = !v.postedAt && v.status !== 'posted' && v.status !== 'opened';
-      let f = fb.filter((x) => !used.has(x.key) && (x.status === 'Sold' ? fbMatches(v, x) : own.has(v.id) && x.key === 'fb' + own.get(v.id)) && !(x.status === 'Sold' && never)).sort((a, b) => (RANK[a.status] ?? 3) - (RANK[b.status] ?? 3))[0] || null;
+      let f = fb.filter((x) => !used.has(x.key) && (x.status === 'Sold' ? fbMatches(v, x) && notOthers(v, x) : own.has(v.id) && x.key === 'fb' + own.get(v.id)) && !(x.status === 'Sold' && never)).sort((a, b) => (RANK[a.status] ?? 3) - (RANK[b.status] ?? 3))[0] || null;
       if (!f || f.status === 'Sold') f = LHShared.justPosted(v) || f;
       if (f && f.key) used.add(f.key);
       return { v, f, key: v.id };
@@ -1004,6 +1006,14 @@
       const d = manualDecoded && manualDecoded.vin === vin ? manualDecoded : {};
       manual = { ...d, vin, year: v('mYear'), make: v('mMake'), model: v('mModel'), trim: v('mTrim'), mileage: v('mMiles'), price: v('mPrice') };
     } else if (!/^https?:\/\//i.test(url)) { $('#addMsg').textContent = 'Paste the link to the car first (or tap "Not on the website yet?").'; return; }
+    // Already have it? Said right here, before anything is sent to the PC. (New photos still go through.)
+    let again = false;
+    const vin = manual ? '' : LHShared.vinInUrl(url);
+    const have = vin && !addFiles.length ? items().find((it) => it.v && it.v.raw && String(it.v.raw.vin || '').toUpperCase() === vin) : null;
+    if (have) {
+      again = confirm(`${LHShared.alreadyHave(have.v, have.f)}\n\nRefresh its price, miles, photos and CARFAX from the website instead? (No second post is made.)`);
+      if (!again) { closeS('addSheet'); openSheet(have); return; }
+    }
     $('#addGo').disabled = true;
     try {
       const batch = crypto.randomUUID();
@@ -1015,7 +1025,7 @@
         photos.push(path);
       }
       closeS('addSheet');
-      await request('import', { url: manual ? '' : url, manual, carfaxUrl, photos, onlyMine: !!manual || (photos.length > 0 && $('#onlyMine').checked), highlights: $('#addNotes').value.trim(), willCertify: $('#addCertified').checked }, manual ? `${manual.year} ${manual.make} ${manual.model} requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : photos.length ? `Import requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : 'Import requested');
+      await request('import', { url: manual ? '' : url, manual, again, carfaxUrl, photos, onlyMine: !!manual || (photos.length > 0 && $('#onlyMine').checked), highlights: $('#addNotes').value.trim(), willCertify: $('#addCertified').checked }, manual ? `${manual.year} ${manual.make} ${manual.model} requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : photos.length ? `Import requested with ${photos.length} photo${photos.length === 1 ? '' : 's'}` : 'Import requested');
     } catch (e) {
       $('#addMsg').textContent = `Upload stopped: ${e.message}`;
       $('#addGo').disabled = false;
