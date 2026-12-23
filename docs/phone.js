@@ -374,7 +374,9 @@
   function render() {
     const pc = $('#pcStatus');
     pc.classList.toggle('on', !!pcOnline());
-    $('.txt', pc).textContent = pcOnline() ? 'PC online' : S.pcSeen ? `PC offline since ${S.pcSeen.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : 'PC not connected yet';
+    const out = pcOnline() && S.fb.some((f) => f.pcSignedOut);
+    pc.classList.toggle('out', out);
+    $('.txt', pc).textContent = out ? 'Facebook signed out on your PC. Sign in there to keep posting and syncing.' : pcOnline() ? 'PC online' : S.pcSeen ? `PC offline since ${S.pcSeen.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : 'PC not connected yet';
 
     const all = items();
     const count = (fn) => all.filter(fn).length;

@@ -338,3 +338,7 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-w
 .cert-row { display: flex; align-items: center; gap: 10px; flex-direction: row; font-size: 16px; color: var(--text); margin: 4px 0 10px; }
 .cert-row input { width: 22px; height: 22px; flex: none; accent-color: var(--fb); }
 .cert-row small { font-size: 12px; }
+
+/* Facebook signed out on the PC */
+.pc.out { color: #c93400; white-space: normal; }
+.pc.out .dot { background: #ff9500; }

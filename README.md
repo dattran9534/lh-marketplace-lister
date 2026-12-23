@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.26
+
+- **Signed out of Facebook while you're away:** background syncs no longer pop up the sign-in page with nobody there. It opens once, when the PC is used again (in person or by remote desktop).
+- **The phone app says so:** "Facebook signed out on your PC" shows at the top until it's signed in again.
+
 ## What's new in 1.35.25
 
 - **Posted banner fixed** (the car's name was squeezed into the green check mark), and it shows only after the loading bar is full.
