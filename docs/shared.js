@@ -371,19 +371,20 @@
   }
 
   // The 3 or 4 features buyers care most about, most appealing first.
+  // Leatherette is not leather, and a leather steering wheel or shifter isn't leather seats.
   const KEY_FEATURES = [
-    ['leather', /leather|leatherette/i, 'leather seats'],
-    ['heated', /heated (front )?seats?|seat heaters?/i, 'heated seats'],
+    ['leather', /leather(?!ette)(?![\s-]*(wrapped|steering|shift|wheel))/i, 'leather seats'],
+    ['heated', /heated (front |leather |and |ventilated )*seats?|seat heaters?/i, 'heated seats'],
     ['vent', /ventilated|cooled seats?/i, 'ventilated seats'],
-    ['wheel', /heated steering/i, 'a heated steering wheel'],
+    ['wheel', /heated (leather )?steering/i, 'a heated steering wheel'],
     ['pano', /panoramic/i, 'a panoramic roof'],
     ['roof', /moon ?roof|sun ?roof/i, 'a moonroof'],
     ['audio', /\bbose\b|premium (sound|audio)|\bels\b|harman|jbl|bang & olufsen|burmester/i, 'a premium sound system'],
     ['hud', /head[- ]?up display/i, 'a head-up display'],
-    ['cam360', /360|surround view|multi[- ]?view camera/i, 'a 360 camera'],
-    ['park', /parking (sensors?|assist|aid)|park assist|park distance/i, 'parking sensors'],
+    ['cam360', /\b360[- ]?(°|degree)?[- ]?(view |surround )?camera|surround view|multi[- ]?view camera/i, 'a 360 camera'],
+    ['park', /parking sensors?|park distance|parking sonar/i, 'parking sensors'],
     ['wcp', /wireless (apple )?carplay/i, 'wireless Apple CarPlay'],
-    ['nav', /navigation|\bgps\b/i, 'navigation'],
+    ['nav', /navigation|\bnavi\b|\bgps\b/i, 'navigation'],
     ['remote', /remote (engine )?start/i, 'remote start'],
     ['acc', /adaptive cruise/i, 'adaptive cruise control'],
     ['third', /3rd row|third row/i, 'a third row'],
@@ -392,9 +393,38 @@
     ['blind', /blind spot/i, 'blind spot monitoring'],
     ['cp', /apple carplay|android auto/i, 'Apple CarPlay'],
   ];
+  const carName = (raw) => `${raw.year || ''} ${raw.make || ''} ${raw.model || ''} ${raw.trim || ''}`.replace(/\s+/g, ' ').trim();
+  // Section headings on dealer pages ("Audio & Navigation") aren't features.
+  const HEADING = /^(audio|entertainment|technology|infotainment|media|sound)\s*(&|and|\/)\s*(navigation|gps)$/i;
+  const idsIn = (lines) => new Set(KEY_FEATURES.filter(([, re]) => (lines || []).some((l) => l && !HEADING.test(String(l).trim()) && re.test(l))).map(([id]) => id));
+  // What the dealer states for sure (its Key Features list, and the trim name: "EX-L Navi"),
+  // and what the rest of the page only suggests.
+  function featureEvidence(raw) {
+    return { sure: idsIn([...(raw.keyFeatures || []), raw.trim, raw.model]), maybe: idsIn([...(raw.features || []), raw.dealerDescription]) };
+  }
+  // raw.featCheck: { car, web, says: { leather: 'no', remote: 'yes', ... } } = the trim looked up by the AI.
+  // Named only when: the dealer states it and the lookup doesn't say no; or the lookup says yes and the
+  // page suggests it too; or, when that leaves fewer than 3, a lookup on the web says yes.
+  function featureIds(raw) {
+    const { sure, maybe } = featureEvidence(raw);
+    const c = raw.featCheck && raw.featCheck.car === carName(raw) ? raw.featCheck : { says: {} };
+    const says = (id) => (c.says || {})[id] || '';
+    const ok = new Set(KEY_FEATURES.map(([id]) => id).filter((id) => (sure.has(id) && says(id) !== 'no') || (maybe.has(id) && says(id) === 'yes')));
+    if (ok.size < 3 && c.web) KEY_FEATURES.forEach(([id]) => { if (says(id) === 'yes') ok.add(id); });
+    return ok;
+  }
+  // Suggested by the page but left out (for the log).
+  function featuresLeftOut(raw) {
+    const { sure, maybe } = featureEvidence(raw), ok = featureIds(raw);
+    return KEY_FEATURES.filter(([id]) => (sure.has(id) || maybe.has(id)) && !ok.has(id)).map(([, , label]) => label);
+  }
+  // Features a text claims that the draft doesn't have ("" when none).
+  function extraFeature(text, draft) {
+    const hit = KEY_FEATURES.find(([, re]) => re.test(text) && !re.test(draft || ''));
+    return hit ? hit[2] : '';
+  }
   function keyFeatures(raw) {
-    const text = [(raw.features || []).join(' | '), (raw.trimFeatures || []).join(' | '), raw.dealerDescription].join(' | ');
-    const has = new Set(KEY_FEATURES.filter(([, re]) => re.test(text)).map(([id]) => id));
+    const has = featureIds(raw);
     if (has.has('pano')) has.delete('roof');
     if (has.has('wcp')) has.delete('cp');
     const out = [];
@@ -817,6 +847,6 @@
     const seen = new Set();
     return all.filter((n) => { const k = String(n || '').toLowerCase().replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; });
   }
-  global.LHShared = { detailsFor, groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
+  global.LHShared = { KEY_FEATURES, carName, featuresLeftOut, extraFeature, detailsFor, groupsIn, unent, editListings, editCars, decodeVin, manualRaw, cleanVin, dayKey, addClicks, daysUp, clicksPerDay, clicksPerDaySince, clicksPerDayBefore, annotatePerformance, isBusyTime, nextBusyStart, sameCar, highlightList, sortItems, SORTS, willCertifyInfo, keyFeatures, mustKeep, standouts, milesInfo, learningSet, postsToLearnFrom, fbKey, daysSince, FB, DEFAULT_SETTINGS, toFacebook, describe, topFeatures, parseCarfax, factsFor, milesNote, firstSaleDate, certifiedInfo, certifiedSentence, mapColor, mapBody, mapFuel, mapMake, modelLine, EXT_RULES, INT_RULES };
   if (typeof module !== 'undefined') module.exports = global.LHShared;
 })(typeof window !== 'undefined' ? window : globalThis);

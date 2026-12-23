@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.19
+
+- **Features are checked before they're named.** The dealer page's "Equipped with features you'll love" box says "Leatherette Seats", "Parking Assist System" and has an "Audio & Navigation" heading, which the app read as leather seats, parking sensors and navigation. Now the dealer's own Key Features list is what counts, and the AI looks up the exact trim on the web; anything not confirmed is left out (the log says what). An AI description that names a feature the car's facts don't have is rejected and rewritten.
+- **Smarter photo picks.** Each photo is labeled by the part it shows, and the post gets one of each: one steering wheel, one road wheel (an outside photo, not interior), gauges, screen, climate, shifter, cargo and so on, before second angles. Near-copies stay off.
+
 ## What's new in 1.35.18
 
 - **Sold follows the dealer website.** Every hour from 8am to 8pm the app checks each live car's dealer page. A car missing on two checks in a row is marked sold on Facebook by itself. If it comes back on the website within two weeks, the post is marked available again.
