@@ -412,7 +412,7 @@
       const first = it.v ? (it.v.images || []).find((x) => x.on) || (it.v.images || [])[0] : null;
       const imgKey = first ? imgKeyOf(first) : (it.f && it.f.photo) || '';
       const perDay = (f) => (f.cpd != null && f.days >= 2 ? ` · ${f.cpd}/day${f.trend === 'up' ? ' ↑' : f.trend === 'down' ? ' ↓' : ''}${f.slow ? ' · Slow' : ''}` : '');
-      const meta = [it.v && it.v.fb.mileage ? Number(it.v.fb.mileage).toLocaleString() + ' mi' : '', it.f && it.f.status !== 'Sold' ? `${it.f.clicks || 0} clicks${perDay(it.f)}` : '', it.v && it.v.dealerGone && it.f && it.f.status !== 'Sold' ? 'Not on dealer site' : ''].filter(Boolean).join(' · ');
+      const meta = [it.v && it.v.fb.mileage ? Number(it.v.fb.mileage).toLocaleString() + ' mi' : '', it.f && it.f.status !== 'Sold' ? `${it.f.clicks || 0} clicks${perDay(it.f)}` : '', it.f && it.f.status !== 'Sold' && it.f.renewedAt ? `Renewed ${new Date(it.f.renewedAt).getMonth() + 1}/${new Date(it.f.renewedAt).getDate()}` : '', it.v && it.v.dealerGone && it.f && it.f.status !== 'Sold' ? 'Not on dealer site' : ''].filter(Boolean).join(' · ');
       const busyTxt = pending ? (pending.status === 'running' ? 'PC is working…' : 'Waiting for PC') : '';
       const sig = JSON.stringify([st, busyTxt, titleOf(it), priceOf(it), meta]);
       let c = cards.get(it.key);

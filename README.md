@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.28
+
+- **Auto renew tells you what it did.** A notification on the PC names the cars it renewed; the dashboard shows "Auto renew on · 3 renewed today 10:04 AM" (click for the names); each renewed car's card says "Renewed 12/22", on the phone too; and the log lists them, or says nothing was ready.
+- An auto renew that didn't finish (signed out, no answer) is tried again after 2 hours instead of the next day.
+
 ## What's new in 1.35.27
 
 - **Duplicates are caught before importing.** The VIN in the link is checked first, so a car you already have is named right away ("Already posted: ... is live on Facebook since 12/18"), with Open it and Update it buttons. Links without a VIN are checked as soon as the dealer page is read, before photos, CARFAX and AI. With several links, the new cars import and the ones you have are skipped. Same on the phone.
