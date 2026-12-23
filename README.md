@@ -2,6 +2,13 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.22
+
+- **Faster imports.** The dealer page and CARFAX are read as soon as their data is there instead of after every ad and tracker loads; the description is written while photos are sorted; with several links the next car's page is read ahead; an AI "market check" whose answer was no longer used is gone (one less AI call per car). A busy AI no longer holds the import for 20 seconds: the description is finished in the background.
+- **Photo sorting can't freeze:** if the AI hasn't answered in 20 seconds, a second model is asked too.
+- **Smoother dashboard.** Several background changes in a row redraw the cards once; a sync with nothing new doesn't redraw them; a Facebook sync doesn't close a price box or menu you have open.
+- **CARFAX is read only once it's fully there,** so the warranty year isn't missed on a report that loads in pieces.
+
 ## What's new in 1.35.21
 
 - **Certified cars: warranty right after the history.** The order is now history, Honda Certified / warranty, your notes, then the features. An AI description with the warranty after the features is sent back to be fixed.
