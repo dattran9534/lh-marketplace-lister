@@ -1,6 +1,6 @@
 {
-  "version": "1.35.19",
+  "version": "1.35.20",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/91393f40715dc49c9bbcf7152df579303887f199/",
-  "notes": "Correct features for each trim; smarter photo picks"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/85ed04b9f616f36c2c333698f373f8f8777d6679/",
+  "notes": "Always 20 photos; much faster AI rewrites"
 }
