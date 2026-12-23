@@ -20,6 +20,7 @@
     aiProvider: 'gemini',
     autoRenew: false,
     postsPerDay: 5,
+    postPace: 'careful',
     publishOnPost: true,
     autopilot: true,
     workWhere: 'window',

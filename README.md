@@ -2,6 +2,12 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.23
+
+- **Faster posting.** Photos download while Facebook's form loads, buttons are noticed 3 times a second instead of once, the flat 4-second wait after uploads is now a check that nothing is still uploading, and the pauses between fields and group ticks are shorter (still random).
+- **Faster group posting** ("Groups" on a live car, and Check groups): same treatment. The app also waits for the group list to finish drawing, so groups that load late aren't mistaken for "already in".
+- **Time between cars is a setting** (Settings → Posting pace): Careful, 3 to 8 minutes (default, groups 5 to 10), or Faster, 2 to 4 minutes (groups 3 to 5).
+
 ## What's new in 1.35.22
 
 - **Faster imports.** The dealer page and CARFAX are read as soon as their data is there instead of after every ad and tracker loads; the description is written while photos are sorted; with several links the next car's page is read ahead; an AI "market check" whose answer was no longer used is gone (one less AI call per car). A busy AI no longer holds the import for 20 seconds: the description is finished in the background.
