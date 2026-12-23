@@ -1,6 +1,6 @@
 {
-  "version": "1.35.22",
+  "version": "1.35.23",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/f9be6d1bcd247f11af7c128c70a37a915da059c5/",
-  "notes": "Faster imports and a smoother dashboard"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/22d80d815f72369ad7c3c152e754dd312248e500/",
+  "notes": "Faster posting to Facebook and groups"
 }
