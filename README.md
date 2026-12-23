@@ -2,6 +2,11 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.29
+
+- Closing a duplicate notice with × also clears "You already have this car."
+- The auto renew line on the dashboard stays hidden until auto renew renews a car. Click it for the names, × to hide it until the next time.
+
 ## What's new in 1.35.28
 
 - **Auto renew tells you what it did.** A notification on the PC names the cars it renewed; the dashboard shows "Auto renew on · 3 renewed today 10:04 AM" (click for the names); each renewed car's card says "Renewed 12/22", on the phone too; and the log lists them, or says nothing was ready.
