@@ -1,6 +1,6 @@
 {
-  "version": "1.35.25",
+  "version": "1.35.26",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/e53c27cd3105bab84d375c2e7029b877925c7d9d/",
-  "notes": "Posted banner and loading bar fixed; same-name cars no longer mixed up"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/c6a130f646ce658531ca6730dac492b2f64645a4/",
+  "notes": "Facebook sign-in waits until you're back; phone tells you"
 }
