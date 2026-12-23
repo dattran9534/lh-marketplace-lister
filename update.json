@@ -1,6 +1,6 @@
 {
-  "version": "1.35.32",
+  "version": "1.35.33",
   "zip": "lh-marketplace-lister.zip",
-  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/da4aeb72398209132285ee67c5a9a183fe62df02/",
-  "notes": "Messages go away by themselves"
+  "base": "https://raw.githubusercontent.com/dattran9534/lh-marketplace-lister/c45ef2f59aae37d546882338c967b6f19db0d70c/",
+  "notes": "Update photos and description together on a posted car"
 }
