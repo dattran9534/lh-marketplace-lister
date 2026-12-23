@@ -2,6 +2,10 @@
 
 An Edge (or Chrome) extension that pulls vehicles from lynnwoodhonda.com and fills Facebook Marketplace's **Vehicle for sale** form: photos, details, and a description in Dat's style. It never clicks Publish. You look it over and publish it yourself.
 
+## What's new in 1.35.24
+
+- **History first, then features, on every car.** The AI used to open with a feature ("AWD gives you grip in the snow") before the owner and title history. The order is now fixed: history, certified warranty (if any), your notes and condition, then all features. A description that mixes it up is sent back to be fixed.
+
 ## What's new in 1.35.23
 
 - **Faster posting.** Photos download while Facebook's form loads, buttons are noticed 3 times a second instead of once, the flat 4-second wait after uploads is now a check that nothing is still uploading, and the pauses between fields and group ticks are shorter (still random).
